@@ -74,6 +74,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $10, output $50 per 1M tokens
    */
   'claude-fable-5': Messages_3b6d679a;
   /**
@@ -87,6 +88,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $10, output $50 per 1M tokens
    */
   'claude-fable-5-1': Messages_3b6d679a;
   /**
@@ -100,6 +102,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $8, output $40 per 1M tokens
    */
   'claude-fable-5-2': Messages_7d935ff2;
   /**
@@ -113,6 +116,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 64,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning budget 1,024+ tokens
+   * @cost input $1, output $5 per 1M tokens
    */
   'claude-haiku-4-5': Messages_071eee39;
   /**
@@ -126,6 +130,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 64,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning budget 1,024+ tokens
+   * @cost input $1, output $5 per 1M tokens
    */
   'claude-haiku-4-5-20251001': Messages_071eee39;
   /**
@@ -139,6 +144,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`, toggle
+   * @cost input $0.1, output $0.5 per 1M tokens
    */
   'claude-haiku-5-5': Messages_3b6d679a;
   /**
@@ -152,6 +158,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 64,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, budget 1,024+ tokens
+   * @cost input $5, output $25 per 1M tokens
    */
   'claude-opus-4-5': Messages_2a0333b6;
   /**
@@ -165,6 +172,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 64,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, budget 1,024+ tokens
+   * @cost input $5, output $25 per 1M tokens
    */
   'claude-opus-4-5-20251101': Messages_2a0333b6;
   /**
@@ -178,6 +186,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `max`, budget 1,024+ tokens
+   * @cost input $5, output $25 per 1M tokens
    */
   'claude-opus-4-6': Messages_e54a7b19;
   /**
@@ -191,6 +200,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $5, output $25 per 1M tokens
    */
   'claude-opus-4-7': Messages_3b6d679a;
   /**
@@ -204,6 +214,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $5, output $25 per 1M tokens
    */
   'claude-opus-4-8': Messages_7d935ff2;
   /**
@@ -217,6 +228,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $5, output $25 per 1M tokens
    */
   'claude-opus-5': Messages_7d935ff2;
   /**
@@ -230,6 +242,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $4, output $20 per 1M tokens
    */
   'claude-opus-5-5': Messages_7d935ff2;
   /**
@@ -244,6 +257,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 64,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning budget 1,024+ tokens
+   * @cost input $3, output $15 per 1M tokens
    * @deprecated The model is deprecated (models.dev).
    */
   'claude-sonnet-4-5': Messages_071eee39;
@@ -259,6 +273,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 64,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning budget 1,024+ tokens
+   * @cost input $3, output $15 per 1M tokens
    * @deprecated The model is deprecated (models.dev).
    */
   'claude-sonnet-4-5-20250929': Messages_071eee39;
@@ -273,6 +288,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `max`, budget 1,024+ tokens
+   * @cost input $3, output $15 per 1M tokens
    */
   'claude-sonnet-4-6': Messages_e54a7b19;
   /**
@@ -286,6 +302,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`, toggle
+   * @cost input $2, output $10 per 1M tokens
    */
   'claude-sonnet-5': Messages_3b6d679a;
   /**
@@ -299,6 +316,7 @@ export type AnthropicLanguageModelOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $10 per 1M tokens
    */
   'claude-sonnet-5-5': Messages_3b6d679a;
 };

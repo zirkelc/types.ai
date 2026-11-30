@@ -15,6 +15,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
  * @reasoning effort `medium`, `high`, `xhigh`
+ * @cost input $30, output $180 per 1M tokens
  */
 export const model = {
   api: {
@@ -41,6 +42,17 @@ export const model = {
     system_updates: true,
     temperature: false,
     tools: { supported: true },
+  },
+  cost: {
+    multipliers: [
+      { factor: { text: 0.5 }, when: { service_tier: { equals: 'flex' } } },
+      { factor: { text: 1.1 }, when: { not: { region: { equals: 'global' } } } },
+    ],
+    text: {
+      input: { overrides: [{ price: 60, when: { context: { gt: 272000 } } }], price: 30 },
+      output: { overrides: [{ price: 270, when: { context: { gt: 272000 } } }], price: 180 },
+    },
+    web_search: { price: 10 },
   },
   family: 'gpt-pro',
   id: 'gpt-5.5-pro',

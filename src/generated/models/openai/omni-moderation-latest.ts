@@ -10,6 +10,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @released 2024-09-26
  * @updated 2024-09-26
  * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
+ * @cost input $0, output $0 per 1M tokens
  */
 export const model = {
   api: { moderations: {} },
@@ -22,6 +23,7 @@ export const model = {
     top_k: false,
     top_p: false,
   },
+  cost: { text: { input: { price: 0 }, output: { price: 0 } } },
   family: 'omni-moderation',
   id: 'omni-moderation-latest',
   last_updated: '2024-09-26',

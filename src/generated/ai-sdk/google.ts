@@ -128,6 +128,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, application/pdf -> text
    * @reasoning toggle, budget 0-24,576 tokens (default toggle `true`)
+   * @cost input $0.3, output $2.5 per 1M tokens
    */
   'gemini-2.5-flash': GenerateContent_9673b8cc;
   /**
@@ -141,6 +142,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, application/pdf -> text
    * @reasoning toggle, budget 512-24,576 tokens (default toggle `false`)
+   * @cost input $0.1, output $0.4 per 1M tokens
    */
   'gemini-2.5-flash-lite': GenerateContent_9673b8cc;
   /**
@@ -154,6 +156,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, application/pdf -> text
    * @reasoning budget 128-32,768 tokens
+   * @cost input $1.25, output $10 per 1M tokens
    */
   'gemini-2.5-pro': GenerateContent_9673b8cc;
   /**
@@ -167,6 +170,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high` (default effort `high`)
+   * @cost input $0.5, output $3 per 1M tokens
    */
   'gemini-3-flash-preview': GenerateContent_5405faed;
   /**
@@ -180,6 +184,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $0.25, output $1.5 per 1M tokens
    */
   'gemini-3.1-flash-lite': GenerateContent_5405faed;
   /**
@@ -208,6 +213,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high` (default effort `high`)
+   * @cost input $2, output $12 per 1M tokens
    */
   'gemini-3.1-pro-preview': GenerateContent_97fce35d;
   /**
@@ -221,6 +227,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`
+   * @cost input $2, output $12 per 1M tokens
    */
   'gemini-3.1-pro-preview-customtools': GenerateContent_97fce35d;
   /**
@@ -234,6 +241,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $1.5, output $9 per 1M tokens
    */
   'gemini-3.5-flash': GenerateContent_5405faed;
   /**
@@ -247,6 +255,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high` (default effort `minimal`)
+   * @cost input $0.3, output $2.5 per 1M tokens
    */
   'gemini-3.5-flash-lite': GenerateContent_5405faed;
   /**
@@ -260,6 +269,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high` (default effort `medium`)
+   * @cost input $0.75, output $3.75 per 1M tokens
    */
   'gemini-3.6-flash': GenerateContent_5405faed;
   /**
@@ -273,6 +283,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`
+   * @cost input $0.75, output $3.75 per 1M tokens
    */
   'gemini-3.7-flash': GenerateContent_97fce35d;
   /**
@@ -285,6 +296,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high` (default effort `medium`)
+   * @cost input $0.75, output $3.75 per 1M tokens
    */
   'gemini-3.8-flash': GenerateContent_97fce35d;
   /**
@@ -298,6 +310,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 32,768 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high` (default effort `medium`)
+   * @cost input $2, output $10 per 1M tokens
    */
   'gemini-4-argon': GenerateContent_97fce35d;
   /**
@@ -311,6 +324,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 32,768 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high` (default effort `medium`)
+   * @cost input $2, output $10 per 1M tokens
    */
   'gemini-4-carbon': GenerateContent_97fce35d;
   /**
@@ -324,6 +338,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh` (default effort `high`)
+   * @cost input $1.5, output $7.5 per 1M tokens
    */
   'gemini-4-hydrogen': GenerateContent_45780cae;
   /**
@@ -337,6 +352,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh` (default effort `high`)
+   * @cost input $3, output $15 per 1M tokens
    */
   'gemini-4-neon': GenerateContent_45780cae;
   /**
@@ -350,6 +366,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`
+   * @cost input $0.75, output $3.75 per 1M tokens
    */
   'gemini-flash-latest': GenerateContent_b3a16e9b;
   /**
@@ -363,6 +380,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $0.3, output $2.5 per 1M tokens
    */
   'gemini-flash-lite-latest': GenerateContent_47287253;
   /**
@@ -376,6 +394,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high` (default effort `high`)
+   * @cost input $2, output $12 per 1M tokens
    */
   'gemini-pro-latest': GenerateContent_b3a16e9b;
   /**
@@ -388,6 +407,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high` (default effort `high`)
+   * @cost input $1, output $5 per 1M tokens
    */
   'gemini-robotics-er-2-preview': GenerateContent_47287253;
   /**
@@ -400,6 +420,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 32,768 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif -> text
    * @reasoning toggle
+   * @cost input $0, output $0 per 1M tokens
    * @openWeights
    */
   'gemma-4-26b-a4b-it': GenerateContent_6dd8d976;
@@ -413,6 +434,7 @@ export type GoogleLanguageModelOptionsByModel = {
    * @maxOutput 32,768 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif -> text
    * @reasoning toggle
+   * @cost input $0, output $0 per 1M tokens
    * @openWeights
    */
   'gemma-4-31b-it': GenerateContent_6dd8d976;

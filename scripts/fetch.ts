@@ -40,6 +40,7 @@ function pickModel(model: ModelsDevModel): ModelsDevModel {
       output: model.limit.output,
     },
     capabilities: model.capabilities,
+    cost: model.cost,
     api: Object.fromEntries(
       Object.entries(model.api).map(([protocol, entry]) => [
         protocol,

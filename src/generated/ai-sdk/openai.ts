@@ -242,6 +242,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning supported
+   * @cost input $5, output $30 per 1M tokens
    */
   'chat-latest': Responses_e9c72a24;
   /**
@@ -296,6 +297,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @context 1,047,576 tokens
    * @maxOutput 32,768 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $2, output $8 per 1M tokens
    */
   'gpt-4.1': Responses_88d80b4c;
   /**
@@ -308,6 +310,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @context 1,047,576 tokens
    * @maxOutput 32,768 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $0.4, output $1.6 per 1M tokens
    */
   'gpt-4.1-mini': Responses_88d80b4c;
   /**
@@ -334,6 +337,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-4o': Responses_88d80b4c;
   /**
@@ -360,6 +364,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-4o-2024-08-06': Responses_e9c72a24;
   /**
@@ -372,6 +377,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-4o-2024-11-20': Responses_e9c72a24;
   /**
@@ -384,6 +390,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $0.15, output $0.6 per 1M tokens
    */
   'gpt-4o-mini': Responses_88d80b4c;
   /**
@@ -398,6 +405,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $1.25, output $10 per 1M tokens
    */
   'gpt-5': Responses_81ba2498;
   /**
@@ -412,6 +420,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $0.25, output $2 per 1M tokens
    */
   'gpt-5-mini': Responses_81ba2498;
   /**
@@ -426,6 +435,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $0.05, output $0.4 per 1M tokens
    */
   'gpt-5-nano': Responses_4f605e9d;
   /**
@@ -440,6 +450,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 272,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `high`
+   * @cost input $15, output $120 per 1M tokens
    */
   'gpt-5-pro': Responses_f2131aa6;
   /**
@@ -454,6 +465,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`
+   * @cost input $1.25, output $10 per 1M tokens
    */
   'gpt-5.1': Responses_492be964;
   /**
@@ -468,6 +480,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $1.75, output $14 per 1M tokens
    */
   'gpt-5.2': Responses_2a1f63b9;
   /**
@@ -482,6 +495,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `medium`, `high`, `xhigh`
+   * @cost input $21, output $168 per 1M tokens
    */
   'gpt-5.2-pro': Responses_c6f185e4;
   /**
@@ -496,6 +510,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $1.75, output $14 per 1M tokens
    */
   'gpt-5.3-codex': Responses_9a0f73d4;
   /**
@@ -524,6 +539,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $2.5, output $15 per 1M tokens
    */
   'gpt-5.4': Responses_2a1f63b9;
   /**
@@ -538,6 +554,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $0.75, output $4.5 per 1M tokens
    */
   'gpt-5.4-mini': Responses_2a1f63b9;
   /**
@@ -552,6 +569,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $0.2, output $1.25 per 1M tokens
    */
   'gpt-5.4-nano': Responses_4895440c;
   /**
@@ -566,6 +584,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `medium`, `high`, `xhigh`
+   * @cost input $30, output $180 per 1M tokens
    */
   'gpt-5.4-pro': Responses_bb9a7d61;
   /**
@@ -580,6 +599,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $5, output $30 per 1M tokens
    */
   'gpt-5.5': Responses_2a1f63b9;
   /**
@@ -594,6 +614,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `medium`, `high`, `xhigh`
+   * @cost input $30, output $180 per 1M tokens
    */
   'gpt-5.5-pro': Responses_bb9a7d61;
   /**
@@ -608,6 +629,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $4, output $20 per 1M tokens
    */
   'gpt-5.6': Responses_187a5f95;
   /**
@@ -622,6 +644,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $12.5, output $75 per 1M tokens
    */
   'gpt-5.6-cyber': Responses_094dc607;
   /**
@@ -636,6 +659,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $0.2, output $1.2 per 1M tokens
    */
   'gpt-5.6-luna': Responses_187a5f95;
   /**
@@ -650,6 +674,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $4, output $20 per 1M tokens
    */
   'gpt-5.6-sol': Responses_187a5f95;
   /**
@@ -664,6 +689,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $12 per 1M tokens
    */
   'gpt-5.6-terra': Responses_187a5f95;
   /**
@@ -678,6 +704,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $10, output $50 per 1M tokens
    */
   'gpt-6-astra': Responses_504d577b;
   /**
@@ -691,6 +718,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $20, output $100 per 1M tokens
    */
   'gpt-6-cyber': Responses_9f0193e5;
   /**
@@ -705,6 +733,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $0.1, output $0.5 per 1M tokens
    */
   'gpt-6-luna': Responses_187a5f95;
   /**
@@ -719,6 +748,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $10 per 1M tokens
    */
   'gpt-6-sol': Responses_187a5f95;
   /**
@@ -733,6 +763,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $10 per 1M tokens
    */
   'gpt-6.1-sol': Responses_504d577b;
   /**
@@ -747,6 +778,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $1, output $5 per 1M tokens
    */
   'gpt-6.1-terra': Responses_187a5f95;
   /**
@@ -761,6 +793,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $8, output $40 per 1M tokens
    */
   'gpt-6.2-astra': Responses_a3672e8e;
   /**
@@ -775,6 +808,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $10 per 1M tokens
    */
   'gpt-6.2-sol': Responses_a3672e8e;
   /**
@@ -789,6 +823,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $4, output $20 per 1M tokens
    */
   'gpt-daybreak-blue-latest': Responses_271be344;
   /**
@@ -803,6 +838,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $12.5, output $75 per 1M tokens
    */
   'gpt-daybreak-red-latest': Responses_094dc607;
   /**
@@ -846,6 +882,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 100,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`
+   * @cost input $2, output $8 per 1M tokens
    */
   o3: Responses_efbadb48;
   /**
@@ -874,6 +911,7 @@ export type OpenAILanguageModelResponsesOptionsByModel = {
    * @maxOutput 100,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `low`, `medium`, `high`
+   * @cost input $20, output $80 per 1M tokens
    */
   'o3-pro': Responses_1ec3f5aa;
   /**
@@ -1023,6 +1061,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning supported
+   * @cost input $5, output $30 per 1M tokens
    */
   'chat-latest': Chat_eb03a43e;
   /**
@@ -1077,6 +1116,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @context 1,047,576 tokens
    * @maxOutput 32,768 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $2, output $8 per 1M tokens
    */
   'gpt-4.1': Chat_91d241e4;
   /**
@@ -1089,6 +1129,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @context 1,047,576 tokens
    * @maxOutput 32,768 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $0.4, output $1.6 per 1M tokens
    */
   'gpt-4.1-mini': Chat_91d241e4;
   /**
@@ -1115,6 +1156,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-4o': Chat_91d241e4;
   /**
@@ -1141,6 +1183,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-4o-2024-08-06': Chat_eb03a43e;
   /**
@@ -1153,6 +1196,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-4o-2024-11-20': Chat_eb03a43e;
   /**
@@ -1165,6 +1209,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $0.15, output $0.6 per 1M tokens
    */
   'gpt-4o-mini': Chat_91d241e4;
   /**
@@ -1179,6 +1224,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $1.25, output $10 per 1M tokens
    */
   'gpt-5': Chat_f6ccff78;
   /**
@@ -1193,6 +1239,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $0.25, output $2 per 1M tokens
    */
   'gpt-5-mini': Chat_f6ccff78;
   /**
@@ -1207,6 +1254,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $0.05, output $0.4 per 1M tokens
    */
   'gpt-5-nano': Chat_ce815f79;
   /**
@@ -1218,6 +1266,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @context 200,000 tokens
    * @maxOutput 100,000 tokens
    * @modalities text -> text
+   * @cost input $1.25, output $10 per 1M tokens
    */
   'gpt-5-search-api': Chat_eb03a43e;
   /**
@@ -1232,6 +1281,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`
+   * @cost input $1.25, output $10 per 1M tokens
    */
   'gpt-5.1': Chat_785f1848;
   /**
@@ -1246,6 +1296,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $1.75, output $14 per 1M tokens
    */
   'gpt-5.2': Chat_7ef2d02c;
   /**
@@ -1260,6 +1311,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $2.5, output $15 per 1M tokens
    */
   'gpt-5.4': Chat_7ef2d02c;
   /**
@@ -1274,6 +1326,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $0.75, output $4.5 per 1M tokens
    */
   'gpt-5.4-mini': Chat_7ef2d02c;
   /**
@@ -1288,6 +1341,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $0.2, output $1.25 per 1M tokens
    */
   'gpt-5.4-nano': Chat_cbd5f1f7;
   /**
@@ -1302,6 +1356,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $5, output $30 per 1M tokens
    */
   'gpt-5.5': Chat_7ef2d02c;
   /**
@@ -1316,6 +1371,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $4, output $20 per 1M tokens
    */
   'gpt-5.6': Chat_81f4aecc;
   /**
@@ -1330,6 +1386,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $0.2, output $1.2 per 1M tokens
    */
   'gpt-5.6-luna': Chat_81f4aecc;
   /**
@@ -1344,6 +1401,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $4, output $20 per 1M tokens
    */
   'gpt-5.6-sol': Chat_81f4aecc;
   /**
@@ -1358,6 +1416,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $12 per 1M tokens
    */
   'gpt-5.6-terra': Chat_81f4aecc;
   /**
@@ -1372,6 +1431,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $10, output $50 per 1M tokens
    */
   'gpt-6-astra': Chat_9918e8f1;
   /**
@@ -1386,6 +1446,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $0.1, output $0.5 per 1M tokens
    */
   'gpt-6-luna': Chat_81f4aecc;
   /**
@@ -1400,6 +1461,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $10 per 1M tokens
    */
   'gpt-6-sol': Chat_81f4aecc;
   /**
@@ -1414,6 +1476,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $10 per 1M tokens
    */
   'gpt-6.1-sol': Chat_9918e8f1;
   /**
@@ -1428,6 +1491,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $1, output $5 per 1M tokens
    */
   'gpt-6.1-terra': Chat_81f4aecc;
   /**
@@ -1442,6 +1506,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $8, output $40 per 1M tokens
    */
   'gpt-6.2-astra': Chat_3cc5d749;
   /**
@@ -1456,6 +1521,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $10 per 1M tokens
    */
   'gpt-6.2-sol': Chat_3cc5d749;
   /**
@@ -1469,6 +1535,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, audio/wav, audio/mpeg -> text, audio/wav, audio/aac, audio/mpeg, audio/flac, audio/opus, audio/pcm
+   * @cost input $2.5, output $10 per 1M tokens
    * @deprecated The model is deprecated (models.dev).
    */
   'gpt-audio': Chat_eb03a43e;
@@ -1482,6 +1549,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, audio/wav, audio/mpeg -> text, audio/wav, audio/aac, audio/mpeg, audio/flac, audio/opus, audio/pcm
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-audio-1.5': Chat_eb03a43e;
   /**
@@ -1495,6 +1563,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, audio/wav, audio/mpeg -> text, audio/wav, audio/aac, audio/mpeg, audio/flac, audio/opus, audio/pcm
+   * @cost input $0.6, output $2.4 per 1M tokens
    * @deprecated The model is deprecated (models.dev).
    */
   'gpt-audio-mini': Chat_eb03a43e;
@@ -1524,6 +1593,7 @@ export type OpenAILanguageModelChatOptionsByModel = {
    * @maxOutput 100,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`
+   * @cost input $2, output $8 per 1M tokens
    */
   o3: Chat_a6d7a29a;
   /**

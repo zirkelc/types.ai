@@ -14,6 +14,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 100,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
  * @reasoning effort `low`, `medium`, `high`
+ * @cost input $20, output $80 per 1M tokens
  */
 export const model = {
   api: {
@@ -34,6 +35,7 @@ export const model = {
     temperature: false,
     tools: { supported: true },
   },
+  cost: { text: { input: { price: 20 }, output: { price: 80 } }, web_search: { price: 10 } },
   family: 'o-pro',
   id: 'o3-pro',
   knowledge: '2024-05',

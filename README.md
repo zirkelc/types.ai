@@ -256,6 +256,17 @@ model.limit.input; // 922000
 terra.capabilities.cache; // the same literal type as models['gpt-6.1-terra'].capabilities.cache
 ```
 
+`cost` has the prices of the model from models.dev, in USD per 1M tokens, as literal types. It keeps the structure of models.dev: the prices per modality (`text`, `audio`, `image`, `video`), cache prices, `overrides` for a long context and `multipliers` for a service tier or a region. The doc comment of each model shows the base text prices (`@cost`).
+
+```typescript
+import { model } from 'types.ai/models/openai/gpt-6-astra';
+
+model.cost.text.input.price; // 10
+model.cost.text.output.price; // 50
+model.cost.text.input.overrides[0]; // { when: { context: { gt: 272000 } }, price: 20, cache: { ... } }
+model.cost.multipliers[0]; // { when: { service_tier: { equals: 'priority' } }, factor: { text: 2 } }
+```
+
 ## API
 
 ### `types.ai/ai-sdk`

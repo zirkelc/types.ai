@@ -15,6 +15,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
  * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+ * @cost input $0.1, output $0.5 per 1M tokens
  */
 export const model = {
   api: {
@@ -62,6 +63,28 @@ export const model = {
     tools: { supported: true },
     top_k: false,
     top_p: true,
+  },
+  cost: {
+    multipliers: [
+      { factor: { text: 2 }, when: { service_tier: { equals: 'priority' } } },
+      { factor: { text: 0.5 }, when: { service_tier: { equals: 'flex' } } },
+      { factor: { text: 1.1 }, when: { not: { region: { equals: 'global' } } } },
+    ],
+    text: {
+      input: {
+        cache: { read: 0.01, write: { '12h': 0.25, '30m': 0.125 } },
+        overrides: [
+          {
+            cache: { read: 0.02, write: { '12h': 0.5, '30m': 0.25 } },
+            price: 0.2,
+            when: { context: { gt: 272000 } },
+          },
+        ],
+        price: 0.1,
+      },
+      output: { overrides: [{ price: 0.75, when: { context: { gt: 272000 } } }], price: 0.5 },
+    },
+    web_search: { price: 10 },
   },
   family: 'gpt-luna',
   id: 'gpt-6-luna',

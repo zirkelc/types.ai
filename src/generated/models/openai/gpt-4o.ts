@@ -13,6 +13,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @context 128,000 tokens
  * @maxOutput 16,384 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+ * @cost input $2.5, output $10 per 1M tokens
  */
 export const model = {
   api: {
@@ -40,6 +41,11 @@ export const model = {
     system_updates: true,
     temperature: true,
     tools: { supported: true },
+  },
+  cost: {
+    multipliers: [{ factor: { text: 1.7 }, when: { service_tier: { equals: 'priority' } } }],
+    text: { input: { cache: { read: 1.25 }, price: 2.5 }, output: { price: 10 } },
+    web_search: { price: 10 },
   },
   family: 'gpt',
   id: 'gpt-4o',

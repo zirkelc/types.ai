@@ -61,6 +61,89 @@ export const CapabilitiesSchema = z.looseObject({
   service_tier: z.array(z.string()).optional(),
 });
 
+/**
+ * A condition of a price override or a multiplier, for example `{ context: { gt: 200000 } }` or
+ * `{ service_tier: { equals: 'flex' } }`. All conditions of one object must be true.
+ */
+const CostConditionSchema = z.looseObject({
+  context: z
+    .looseObject({
+      gt: z.number().optional(),
+      gte: z.number().optional(),
+      lt: z.number().optional(),
+      lte: z.number().optional(),
+    })
+    .optional(),
+  service_tier: z.looseObject({ equals: z.string() }).optional(),
+  region: z.looseObject({ equals: z.string() }).optional(),
+  date: z
+    .looseObject({
+      gt: z.string().optional(),
+      gte: z.string().optional(),
+      lt: z.string().optional(),
+      lte: z.string().optional(),
+    })
+    .optional(),
+  get not() {
+    return CostConditionSchema.optional();
+  },
+});
+
+/** Cache prices. `write` has one price per cache TTL, for example `5m` or `1h`. */
+const CacheCostSchema = z.looseObject({
+  read: z.number().optional(),
+  write: z.record(z.string(), z.number()).optional(),
+  storage: z.number().optional(),
+});
+
+/** The price of one direction of one modality, in USD per 1M tokens (or per `unit`). */
+const PriceSchema = z.looseObject({
+  price: z.number(),
+  unit: z.string().optional(),
+  cache: CacheCostSchema.optional(),
+  overrides: z
+    .array(
+      z.looseObject({
+        when: CostConditionSchema,
+        price: z.number().optional(),
+        cache: CacheCostSchema.optional(),
+      }),
+    )
+    .optional(),
+});
+
+const ModalityCostSchema = z.looseObject({
+  input: PriceSchema.optional(),
+  output: PriceSchema.optional(),
+});
+
+/** A factor for the prices: one number for all prices, or a number per modality or price. */
+const PriceFactorSchema = z.union([
+  z.number(),
+  z.looseObject({ price: z.number().optional(), cache: CacheCostSchema.optional() }),
+]);
+const CostFactorSchema = z.union([
+  z.number(),
+  z.record(
+    z.string(),
+    z.union([
+      z.number(),
+      z.looseObject({ input: PriceFactorSchema.optional(), output: PriceFactorSchema.optional() }),
+    ]),
+  ),
+]);
+
+export const CostSchema = z.looseObject({
+  text: ModalityCostSchema.optional(),
+  audio: ModalityCostSchema.optional(),
+  image: ModalityCostSchema.optional(),
+  video: ModalityCostSchema.optional(),
+  web_search: z.looseObject({ price: z.number() }).optional(),
+  multipliers: z
+    .array(z.looseObject({ when: CostConditionSchema, factor: CostFactorSchema }))
+    .optional(),
+});
+
 export const ApiEntrySchema = z.looseObject({
   sdk: z.looseObject({ aisdk: z.string().optional() }).optional(),
   capabilities: z.record(z.string(), z.unknown()).optional(),
@@ -86,6 +169,7 @@ export const ModelSchema = z.looseObject({
     })
     .optional(),
   capabilities: CapabilitiesSchema,
+  cost: CostSchema.optional(),
   api: z.record(z.string(), ApiEntrySchema),
 });
 

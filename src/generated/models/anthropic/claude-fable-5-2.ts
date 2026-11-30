@@ -14,6 +14,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
  * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+ * @cost input $8, output $40 per 1M tokens
  */
 export const model = {
   api: {
@@ -53,6 +54,17 @@ export const model = {
     tools: { supported: true },
     top_k: false,
     top_p: false,
+  },
+  cost: {
+    multipliers: [
+      { factor: { text: 2 }, when: { service_tier: { equals: 'fast' } } },
+      { factor: { text: 1.1 }, when: { region: { equals: 'us' } } },
+    ],
+    text: {
+      input: { cache: { read: 0.2, write: { '1h': 16, '5m': 10 } }, price: 8 },
+      output: { price: 40 },
+    },
+    web_search: { price: 10 },
   },
   family: 'claude-fable',
   id: 'claude-fable-5-2',

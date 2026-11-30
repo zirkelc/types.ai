@@ -15,6 +15,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
  * @reasoning effort `medium`, `high`, `xhigh`
+ * @cost input $21, output $168 per 1M tokens
  */
 export const model = {
   api: {
@@ -40,6 +41,7 @@ export const model = {
     temperature: false,
     tools: { supported: true },
   },
+  cost: { text: { input: { price: 21 }, output: { price: 168 } }, web_search: { price: 10 } },
   family: 'gpt-pro',
   id: 'gpt-5.2-pro',
   knowledge: '2025-08-31',

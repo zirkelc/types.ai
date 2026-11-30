@@ -15,6 +15,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
  * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+ * @cost input $1.75, output $14 per 1M tokens
  */
 export const model = {
   api: {
@@ -41,6 +42,11 @@ export const model = {
     system_updates: true,
     temperature: true,
     tools: { supported: true },
+  },
+  cost: {
+    multipliers: [{ factor: { text: 2 }, when: { service_tier: { equals: 'priority' } } }],
+    text: { input: { cache: { read: 0.175 }, price: 1.75 }, output: { price: 14 } },
+    web_search: { price: 10 },
   },
   family: 'gpt-codex',
   id: 'gpt-5.3-codex',

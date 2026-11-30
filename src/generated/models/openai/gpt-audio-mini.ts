@@ -14,6 +14,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @context 128,000 tokens
  * @maxOutput 16,384 tokens
  * @modalities text, audio/wav, audio/mpeg -> text, audio/wav, audio/aac, audio/mpeg, audio/flac, audio/opus, audio/pcm
+ * @cost input $0.6, output $2.4 per 1M tokens
  * @deprecated The model is deprecated (models.dev).
  */
 export const model = {
@@ -32,6 +33,10 @@ export const model = {
     tools: { supported: true },
     top_k: false,
     top_p: true,
+  },
+  cost: {
+    audio: { input: { price: 10 }, output: { price: 20 } },
+    text: { input: { price: 0.6 }, output: { price: 2.4 } },
   },
   family: 'gpt-audio-mini',
   id: 'gpt-audio-mini',

@@ -7,6 +7,7 @@ import type {
   ServiceTier,
 } from '../src/models';
 import { models, type Models } from '../src/models/openai';
+import { model as gpt6Astra } from '../src/models/openai/gpt-6-astra';
 import { model as gpt61Terra, type Model as Gpt61Terra } from '../src/models/openai/gpt-6.1-terra';
 import { model as claudeOpus5 } from '../src/models/anthropic/claude-opus-5';
 import { model as gemini25Pro } from '../src/models/google/gemini-2.5-pro';
@@ -55,5 +56,17 @@ describe('core types', () => {
     expectTypeOf<Gpt61Terra>().toEqualTypeOf<Models['gpt-6.1-terra']>();
     expectTypeOf(claudeOpus5.id).toEqualTypeOf<'claude-opus-5'>();
     expectTypeOf(gemini25Pro.id).toEqualTypeOf<'gemini-2.5-pro'>();
+  });
+
+  test('should type the cost of a model as literals', () => {
+    // Arrange
+    const { text, multipliers } = gpt6Astra.cost;
+
+    // Assert
+    expectTypeOf(text.input.price).toEqualTypeOf<10>();
+    expectTypeOf(text.output.price).toEqualTypeOf<50>();
+    expectTypeOf(text.input.overrides[0].when.context.gt).toEqualTypeOf<272000>();
+    expectTypeOf(multipliers[0].when.service_tier.equals).toEqualTypeOf<'priority'>();
+    expectTypeOf(claudeOpus5.cost.text.input.cache.write['1h']).toEqualTypeOf<10>();
   });
 });

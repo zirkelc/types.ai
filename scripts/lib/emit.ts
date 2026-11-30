@@ -133,6 +133,18 @@ function reasoningTag(model: ModelsDevModel): string | undefined {
 }
 
 /**
+ * The base text prices of a model, for example `input $10, output $50 per 1M tokens`. Overrides
+ * and multipliers are only in the data. A price with a `unit` is not per token, so it gets no tag.
+ */
+function costTag(model: ModelsDevModel): string | undefined {
+  const { input, output } = model.cost?.text ?? {};
+  const parts: Array<string> = [];
+  if (input && !input.unit) parts.push(`input $${input.price}`);
+  if (output && !output.unit) parts.push(`output $${output.price}`);
+  return parts.length > 0 ? `${parts.join(', ')} per 1M tokens` : undefined;
+}
+
+/**
  * The doc comment of a model: one tag for each value that models.dev has. Editors
  * show the tags on hover. `@deprecated` also marks the model as deprecated in the editor.
  */
@@ -157,6 +169,7 @@ function modelDoc({
     ['maxOutput', tokens(limit?.output)],
     ['modalities', `${modalities.input.join(', ')} -> ${modalities.output.join(', ')}`],
     ['reasoning', reasoningTag(model)],
+    ['cost', costTag(model)],
     ['openWeights', model.open_weights ? '' : undefined],
   ];
   const lines = tags

@@ -14,6 +14,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 65,536 tokens
  * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
  * @reasoning effort `low`, `medium`, `high`, `xhigh` (default effort `high`)
+ * @cost input $3, output $15 per 1M tokens
  */
 export const model = {
   api: {
@@ -51,6 +52,15 @@ export const model = {
     tools: { supported: true },
     top_k: false,
     top_p: false,
+  },
+  cost: {
+    audio: { input: { cache: { read: 0.15 }, price: 3 } },
+    multipliers: [
+      { factor: { audio: 1.8, text: 1.8 }, when: { service_tier: { equals: 'priority' } } },
+      { factor: { audio: 0.5, text: 0.5 }, when: { service_tier: { equals: 'flex' } } },
+    ],
+    text: { input: { cache: { read: 0.15 }, price: 3 }, output: { price: 15 } },
+    web_search: { price: 14 },
   },
   family: 'gemini',
   id: 'gemini-4-neon',

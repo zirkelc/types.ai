@@ -14,6 +14,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 65,536 tokens
  * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, application/pdf -> text
  * @reasoning budget 128-32,768 tokens
+ * @cost input $1.25, output $10 per 1M tokens
  */
 export const model = {
   api: {
@@ -47,6 +48,24 @@ export const model = {
     tools: { supported: true },
     top_k: true,
     top_p: true,
+  },
+  cost: {
+    multipliers: [
+      { factor: { text: 1.8 }, when: { service_tier: { equals: 'priority' } } },
+      {
+        factor: { text: { input: { price: 0.5 }, output: { price: 0.5 } } },
+        when: { service_tier: { equals: 'flex' } },
+      },
+    ],
+    text: {
+      input: {
+        cache: { read: 0.125, storage: 4.5 },
+        overrides: [{ cache: { read: 0.25 }, price: 2.5, when: { context: { gt: 200000 } } }],
+        price: 1.25,
+      },
+      output: { overrides: [{ price: 15, when: { context: { gt: 200000 } } }], price: 10 },
+    },
+    web_search: { price: 35 },
   },
   family: 'gemini-pro',
   id: 'gemini-2.5-pro',

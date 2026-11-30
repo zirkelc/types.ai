@@ -15,6 +15,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
  * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+ * @cost input $10, output $50 per 1M tokens
  */
 export const model = {
   api: {
@@ -58,6 +59,29 @@ export const model = {
     tools: { supported: true },
     top_k: false,
     top_p: false,
+  },
+  cost: {
+    multipliers: [
+      { factor: { text: 2 }, when: { service_tier: { equals: 'priority' } } },
+      { factor: { text: 6 }, when: { service_tier: { equals: 'ultrafast' } } },
+      { factor: { text: 0.5 }, when: { service_tier: { equals: 'flex' } } },
+      { factor: { text: 1.1 }, when: { not: { region: { equals: 'global' } } } },
+    ],
+    text: {
+      input: {
+        cache: { read: 1, write: { '12h': 25, '30m': 12.5 } },
+        overrides: [
+          {
+            cache: { read: 2, write: { '12h': 50, '30m': 25 } },
+            price: 20,
+            when: { context: { gt: 272000 } },
+          },
+        ],
+        price: 10,
+      },
+      output: { overrides: [{ price: 75, when: { context: { gt: 272000 } } }], price: 50 },
+    },
+    web_search: { price: 10 },
   },
   family: 'gpt-astra',
   id: 'gpt-6-astra',

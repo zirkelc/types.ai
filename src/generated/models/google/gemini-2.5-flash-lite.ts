@@ -14,6 +14,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 65,536 tokens
  * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, application/pdf -> text
  * @reasoning toggle, budget 512-24,576 tokens (default toggle `false`)
+ * @cost input $0.1, output $0.4 per 1M tokens
  */
 export const model = {
   api: {
@@ -52,6 +53,21 @@ export const model = {
     tools: { supported: true },
     top_k: true,
     top_p: true,
+  },
+  cost: {
+    audio: { input: { cache: { read: 0.03, storage: 1 }, price: 0.3 } },
+    multipliers: [
+      { factor: { audio: 1.8, text: 1.8 }, when: { service_tier: { equals: 'priority' } } },
+      {
+        factor: {
+          audio: { input: { price: 0.5 } },
+          text: { input: { price: 0.5 }, output: { price: 0.5 } },
+        },
+        when: { service_tier: { equals: 'flex' } },
+      },
+    ],
+    text: { input: { cache: { read: 0.01, storage: 1 }, price: 0.1 }, output: { price: 0.4 } },
+    web_search: { price: 35 },
   },
   family: 'gemini-flash-lite',
   id: 'gemini-2.5-flash-lite',

@@ -46,6 +46,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning supported
+   * @cost input $5, output $30 per 1M tokens
    */
   'chat-latest': PatchLoose<ResponsesSubType<'chat-latest'>, { temperature: never; top_p: never }>;
   /**
@@ -100,6 +101,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @context 1,047,576 tokens
    * @maxOutput 32,768 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $2, output $8 per 1M tokens
    */
   'gpt-4.1': PatchLoose<
     ResponsesSubType<'gpt-4.1'>,
@@ -115,6 +117,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @context 1,047,576 tokens
    * @maxOutput 32,768 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $0.4, output $1.6 per 1M tokens
    */
   'gpt-4.1-mini': PatchLoose<
     ResponsesSubType<'gpt-4.1-mini'>,
@@ -147,6 +150,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-4o': PatchLoose<
     ResponsesSubType<'gpt-4o'>,
@@ -179,6 +183,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-4o-2024-08-06': ResponsesSubType<'gpt-4o-2024-08-06'>;
   /**
@@ -191,6 +196,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-4o-2024-11-20': ResponsesSubType<'gpt-4o-2024-11-20'>;
   /**
@@ -203,6 +209,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $0.15, output $0.6 per 1M tokens
    */
   'gpt-4o-mini': PatchLoose<
     ResponsesSubType<'gpt-4o-mini'>,
@@ -220,6 +227,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $1.25, output $10 per 1M tokens
    */
   'gpt-5': PatchLoose<
     ResponsesSubType<'gpt-5'>,
@@ -237,6 +245,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $0.25, output $2 per 1M tokens
    */
   'gpt-5-mini': PatchLoose<
     ResponsesSubType<'gpt-5-mini'>,
@@ -254,6 +263,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $0.05, output $0.4 per 1M tokens
    */
   'gpt-5-nano': PatchLoose<
     ResponsesSubType<'gpt-5-nano'>,
@@ -271,6 +281,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 272,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `high`
+   * @cost input $15, output $120 per 1M tokens
    */
   'gpt-5-pro': PatchLoose<ResponsesSubType<'gpt-5-pro'>, { temperature: never }>;
   /**
@@ -285,6 +296,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`
+   * @cost input $1.25, output $10 per 1M tokens
    */
   'gpt-5.1': PatchLoose<
     ResponsesSubType<'gpt-5.1'>,
@@ -302,6 +314,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $1.75, output $14 per 1M tokens
    */
   'gpt-5.2': PatchLoose<
     ResponsesSubType<'gpt-5.2'>,
@@ -319,6 +332,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `medium`, `high`, `xhigh`
+   * @cost input $21, output $168 per 1M tokens
    */
   'gpt-5.2-pro': PatchLoose<ResponsesSubType<'gpt-5.2-pro'>, { temperature: never }>;
   /**
@@ -333,6 +347,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $1.75, output $14 per 1M tokens
    */
   'gpt-5.3-codex': PatchLoose<
     ResponsesSubType<'gpt-5.3-codex'>,
@@ -367,6 +382,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $2.5, output $15 per 1M tokens
    */
   'gpt-5.4': PatchLoose<
     ResponsesSubType<'gpt-5.4'>,
@@ -384,6 +400,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $0.75, output $4.5 per 1M tokens
    */
   'gpt-5.4-mini': PatchLoose<
     ResponsesSubType<'gpt-5.4-mini'>,
@@ -401,6 +418,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $0.2, output $1.25 per 1M tokens
    */
   'gpt-5.4-nano': PatchLoose<
     ResponsesSubType<'gpt-5.4-nano'>,
@@ -418,6 +436,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `medium`, `high`, `xhigh`
+   * @cost input $30, output $180 per 1M tokens
    */
   'gpt-5.4-pro': PatchLoose<
     ResponsesSubType<'gpt-5.4-pro'>,
@@ -435,6 +454,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $5, output $30 per 1M tokens
    */
   'gpt-5.5': PatchLoose<
     ResponsesSubType<'gpt-5.5'>,
@@ -452,6 +472,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `medium`, `high`, `xhigh`
+   * @cost input $30, output $180 per 1M tokens
    */
   'gpt-5.5-pro': PatchLoose<
     ResponsesSubType<'gpt-5.5-pro'>,
@@ -469,6 +490,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $4, output $20 per 1M tokens
    */
   'gpt-5.6': PatchLoose<
     ResponsesSubType<'gpt-5.6'>,
@@ -486,6 +508,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $12.5, output $75 per 1M tokens
    */
   'gpt-5.6-cyber': PatchLoose<
     ResponsesSubType<'gpt-5.6-cyber'>,
@@ -503,6 +526,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $0.2, output $1.2 per 1M tokens
    */
   'gpt-5.6-luna': PatchLoose<
     ResponsesSubType<'gpt-5.6-luna'>,
@@ -520,6 +544,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $4, output $20 per 1M tokens
    */
   'gpt-5.6-sol': PatchLoose<
     ResponsesSubType<'gpt-5.6-sol'>,
@@ -537,6 +562,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $12 per 1M tokens
    */
   'gpt-5.6-terra': PatchLoose<
     ResponsesSubType<'gpt-5.6-terra'>,
@@ -554,6 +580,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $10, output $50 per 1M tokens
    */
   'gpt-6-astra': PatchLoose<
     ResponsesSubType<'gpt-6-astra'>,
@@ -570,6 +597,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $20, output $100 per 1M tokens
    */
   'gpt-6-cyber': PatchLoose<ResponsesSubType<'gpt-6-cyber'>, { temperature: never; top_p: never }>;
   /**
@@ -584,6 +612,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $0.1, output $0.5 per 1M tokens
    */
   'gpt-6-luna': PatchLoose<
     ResponsesSubType<'gpt-6-luna'>,
@@ -601,6 +630,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $10 per 1M tokens
    */
   'gpt-6-sol': PatchLoose<
     ResponsesSubType<'gpt-6-sol'>,
@@ -618,6 +648,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $10 per 1M tokens
    */
   'gpt-6.1-sol': PatchLoose<
     ResponsesSubType<'gpt-6.1-sol'>,
@@ -635,6 +666,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $1, output $5 per 1M tokens
    */
   'gpt-6.1-terra': PatchLoose<
     ResponsesSubType<'gpt-6.1-terra'>,
@@ -652,6 +684,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $8, output $40 per 1M tokens
    */
   'gpt-6.2-astra': PatchLoose<
     ResponsesSubType<'gpt-6.2-astra'>,
@@ -669,6 +702,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $10 per 1M tokens
    */
   'gpt-6.2-sol': PatchLoose<
     ResponsesSubType<'gpt-6.2-sol'>,
@@ -686,6 +720,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $4, output $20 per 1M tokens
    */
   'gpt-daybreak-blue-latest': PatchLoose<
     ResponsesSubType<'gpt-daybreak-blue-latest'>,
@@ -703,6 +738,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $12.5, output $75 per 1M tokens
    */
   'gpt-daybreak-red-latest': PatchLoose<
     ResponsesSubType<'gpt-daybreak-red-latest'>,
@@ -749,6 +785,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 100,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`
+   * @cost input $2, output $8 per 1M tokens
    */
   o3: PatchLoose<
     ResponsesSubType<'o3'>,
@@ -780,6 +817,7 @@ export type OpenAITextProviderOptionsByModelGenerated = {
    * @maxOutput 100,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `low`, `medium`, `high`
+   * @cost input $20, output $80 per 1M tokens
    */
   'o3-pro': PatchLoose<ResponsesSubType<'o3-pro'>, { temperature: never }>;
   /**
@@ -851,6 +889,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning supported
+   * @cost input $5, output $30 per 1M tokens
    */
   'chat-latest': PatchLoose<ChatSubType<'chat-latest'>, { temperature: never; top_p: never }>;
   /**
@@ -905,6 +944,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @context 1,047,576 tokens
    * @maxOutput 32,768 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $2, output $8 per 1M tokens
    */
   'gpt-4.1': PatchLoose<ChatSubType<'gpt-4.1'>, { service_tier: 'priority' | 'auto' | 'default' }>;
   /**
@@ -917,6 +957,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @context 1,047,576 tokens
    * @maxOutput 32,768 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $0.4, output $1.6 per 1M tokens
    */
   'gpt-4.1-mini': PatchLoose<
     ChatSubType<'gpt-4.1-mini'>,
@@ -949,6 +990,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-4o': PatchLoose<ChatSubType<'gpt-4o'>, { service_tier: 'priority' | 'auto' | 'default' }>;
   /**
@@ -978,6 +1020,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-4o-2024-08-06': ChatSubType<'gpt-4o-2024-08-06'>;
   /**
@@ -990,6 +1033,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-4o-2024-11-20': ChatSubType<'gpt-4o-2024-11-20'>;
   /**
@@ -1002,6 +1046,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+   * @cost input $0.15, output $0.6 per 1M tokens
    */
   'gpt-4o-mini': PatchLoose<
     ChatSubType<'gpt-4o-mini'>,
@@ -1019,6 +1064,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $1.25, output $10 per 1M tokens
    */
   'gpt-5': PatchLoose<
     ChatSubType<'gpt-5'>,
@@ -1036,6 +1082,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $0.25, output $2 per 1M tokens
    */
   'gpt-5-mini': PatchLoose<
     ChatSubType<'gpt-5-mini'>,
@@ -1053,6 +1100,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $0.05, output $0.4 per 1M tokens
    */
   'gpt-5-nano': PatchLoose<
     ChatSubType<'gpt-5-nano'>,
@@ -1067,6 +1115,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @context 200,000 tokens
    * @maxOutput 100,000 tokens
    * @modalities text -> text
+   * @cost input $1.25, output $10 per 1M tokens
    */
   'gpt-5-search-api': PatchLoose<
     ChatSubType<'gpt-5-search-api'>,
@@ -1084,6 +1133,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`
+   * @cost input $1.25, output $10 per 1M tokens
    */
   'gpt-5.1': PatchLoose<
     ChatSubType<'gpt-5.1'>,
@@ -1101,6 +1151,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $1.75, output $14 per 1M tokens
    */
   'gpt-5.2': PatchLoose<
     ChatSubType<'gpt-5.2'>,
@@ -1118,6 +1169,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $2.5, output $15 per 1M tokens
    */
   'gpt-5.4': PatchLoose<
     ChatSubType<'gpt-5.4'>,
@@ -1135,6 +1187,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $0.75, output $4.5 per 1M tokens
    */
   'gpt-5.4-mini': PatchLoose<
     ChatSubType<'gpt-5.4-mini'>,
@@ -1152,6 +1205,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $0.2, output $1.25 per 1M tokens
    */
   'gpt-5.4-nano': PatchLoose<
     ChatSubType<'gpt-5.4-nano'>,
@@ -1169,6 +1223,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`
+   * @cost input $5, output $30 per 1M tokens
    */
   'gpt-5.5': PatchLoose<
     ChatSubType<'gpt-5.5'>,
@@ -1186,6 +1241,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $4, output $20 per 1M tokens
    */
   'gpt-5.6': PatchLoose<
     ChatSubType<'gpt-5.6'>,
@@ -1203,6 +1259,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $0.2, output $1.2 per 1M tokens
    */
   'gpt-5.6-luna': PatchLoose<
     ChatSubType<'gpt-5.6-luna'>,
@@ -1220,6 +1277,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $4, output $20 per 1M tokens
    */
   'gpt-5.6-sol': PatchLoose<
     ChatSubType<'gpt-5.6-sol'>,
@@ -1237,6 +1295,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $12 per 1M tokens
    */
   'gpt-5.6-terra': PatchLoose<
     ChatSubType<'gpt-5.6-terra'>,
@@ -1254,6 +1313,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $10, output $50 per 1M tokens
    */
   'gpt-6-astra': PatchLoose<
     ChatSubType<'gpt-6-astra'>,
@@ -1271,6 +1331,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $0.1, output $0.5 per 1M tokens
    */
   'gpt-6-luna': PatchLoose<
     ChatSubType<'gpt-6-luna'>,
@@ -1288,6 +1349,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $10 per 1M tokens
    */
   'gpt-6-sol': PatchLoose<
     ChatSubType<'gpt-6-sol'>,
@@ -1305,6 +1367,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $10 per 1M tokens
    */
   'gpt-6.1-sol': PatchLoose<
     ChatSubType<'gpt-6.1-sol'>,
@@ -1322,6 +1385,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $1, output $5 per 1M tokens
    */
   'gpt-6.1-terra': PatchLoose<
     ChatSubType<'gpt-6.1-terra'>,
@@ -1339,6 +1403,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $8, output $40 per 1M tokens
    */
   'gpt-6.2-astra': PatchLoose<
     ChatSubType<'gpt-6.2-astra'>,
@@ -1356,6 +1421,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 128,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+   * @cost input $2, output $10 per 1M tokens
    */
   'gpt-6.2-sol': PatchLoose<
     ChatSubType<'gpt-6.2-sol'>,
@@ -1372,6 +1438,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, audio/wav, audio/mpeg -> text, audio/wav, audio/aac, audio/mpeg, audio/flac, audio/opus, audio/pcm
+   * @cost input $2.5, output $10 per 1M tokens
    * @deprecated The model is deprecated (models.dev).
    */
   'gpt-audio': ChatSubType<'gpt-audio'>;
@@ -1385,6 +1452,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, audio/wav, audio/mpeg -> text, audio/wav, audio/aac, audio/mpeg, audio/flac, audio/opus, audio/pcm
+   * @cost input $2.5, output $10 per 1M tokens
    */
   'gpt-audio-1.5': ChatSubType<'gpt-audio-1.5'>;
   /**
@@ -1398,6 +1466,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @context 128,000 tokens
    * @maxOutput 16,384 tokens
    * @modalities text, audio/wav, audio/mpeg -> text, audio/wav, audio/aac, audio/mpeg, audio/flac, audio/opus, audio/pcm
+   * @cost input $0.6, output $2.4 per 1M tokens
    * @deprecated The model is deprecated (models.dev).
    */
   'gpt-audio-mini': ChatSubType<'gpt-audio-mini'>;
@@ -1427,6 +1496,7 @@ export type OpenAIChatCompletionsProviderOptionsByModelGenerated = {
    * @maxOutput 100,000 tokens
    * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`
+   * @cost input $2, output $8 per 1M tokens
    */
   o3: PatchLoose<
     ChatSubType<'o3'>,

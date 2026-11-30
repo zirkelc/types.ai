@@ -207,6 +207,7 @@ describe('emitModels', () => {
           open_weights: true,
           modalities: { input: ['text', 'image/png'], output: ['text'] },
           limit: { context: 400_000, input: 272_000, output: 0 },
+          cost: { text: { input: { price: 1.25 }, output: { price: 10 } } },
         } satisfies ModelsDevModel,
       },
     };
@@ -229,12 +230,36 @@ describe('emitModels', () => {
         ' * @maxInput 272,000 tokens',
         ' * @modalities text, image/png -> text',
         ' * @reasoning effort `low`, `high`, budget 1,024+ tokens (default effort `high`)',
+        ' * @cost input $1.25, output $10 per 1M tokens',
         ' * @openWeights',
         ' * @deprecated The model is deprecated on 2026-06-01 (models.dev).',
         ' */',
         'export const model',
       ].join('\n'),
     );
+  });
+
+  test('should keep the cost of a model in its module', () => {
+    // Arrange
+    const cost = {
+      text: {
+        input: {
+          price: 10,
+          cache: { read: 1 },
+          overrides: [{ when: { context: { gt: 272_000 } }, price: 20 }],
+        },
+        output: { price: 50 },
+      },
+      multipliers: [{ when: { service_tier: { equals: 'flex' } }, factor: { text: 0.5 } }],
+    };
+    const priced = { ...provider, models: { 'model-p': { ...model('model-p', {}), cost } } };
+
+    // Act
+    const { modelFiles } = emitModels({ providerId: 'openai', provider: priced });
+
+    // Assert
+    expect(modelFiles[0]!.types).toContain(`"cost":${JSON.stringify(cost)}`);
+    expect(modelFiles[0]!.types).toContain(' * @cost input $10, output $50 per 1M tokens\n');
   });
 
   test('should build the provider models from the model modules', () => {

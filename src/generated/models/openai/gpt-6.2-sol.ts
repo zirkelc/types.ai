@@ -15,6 +15,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
  * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+ * @cost input $2, output $10 per 1M tokens
  */
 export const model = {
   api: {
@@ -58,6 +59,35 @@ export const model = {
     tools: { supported: true },
     top_k: false,
     top_p: false,
+  },
+  cost: {
+    multipliers: [
+      { factor: { text: 2 }, when: { service_tier: { equals: 'priority' } } },
+      {
+        factor: { text: 3 },
+        when: { date: { lt: '2027-03-01' }, service_tier: { equals: 'ultrafast' } },
+      },
+      {
+        factor: { text: 6 },
+        when: { date: { gte: '2027-03-01' }, service_tier: { equals: 'ultrafast' } },
+      },
+      { factor: { text: 1.1 }, when: { not: { region: { equals: 'global' } } } },
+    ],
+    text: {
+      input: {
+        cache: { read: 0.1, write: { '12h': 5, '30m': 2.5 } },
+        overrides: [
+          {
+            cache: { read: 0.2, write: { '12h': 10, '30m': 5 } },
+            price: 4,
+            when: { context: { gt: 272000 } },
+          },
+        ],
+        price: 2,
+      },
+      output: { overrides: [{ price: 15, when: { context: { gt: 272000 } } }], price: 10 },
+    },
+    web_search: { price: 10 },
   },
   family: 'gpt-sol',
   id: 'gpt-6.2-sol',

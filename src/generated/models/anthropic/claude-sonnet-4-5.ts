@@ -15,6 +15,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 64,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
  * @reasoning budget 1,024+ tokens
+ * @cost input $3, output $15 per 1M tokens
  * @deprecated The model is deprecated (models.dev).
  */
 export const model = {
@@ -52,6 +53,13 @@ export const model = {
     tools: { supported: true },
     top_k: true,
     top_p: true,
+  },
+  cost: {
+    text: {
+      input: { cache: { read: 0.3, write: { '1h': 6, '5m': 3.75 } }, price: 3 },
+      output: { price: 15 },
+    },
+    web_search: { price: 10 },
   },
   family: 'claude-sonnet',
   id: 'claude-sonnet-4-5',

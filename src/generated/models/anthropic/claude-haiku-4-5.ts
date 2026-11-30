@@ -14,6 +14,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 64,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
  * @reasoning budget 1,024+ tokens
+ * @cost input $1, output $5 per 1M tokens
  */
 export const model = {
   api: {
@@ -50,6 +51,13 @@ export const model = {
     tools: { supported: true },
     top_k: true,
     top_p: true,
+  },
+  cost: {
+    text: {
+      input: { cache: { read: 0.1, write: { '1h': 2, '5m': 1.25 } }, price: 1 },
+      output: { price: 5 },
+    },
+    web_search: { price: 10 },
   },
   family: 'claude-haiku',
   id: 'claude-haiku-4-5',

@@ -14,6 +14,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
  * @reasoning effort `low`, `medium`, `high`, `max`, budget 1,024+ tokens
+ * @cost input $3, output $15 per 1M tokens
  */
 export const model = {
   api: {
@@ -48,6 +49,14 @@ export const model = {
     system_updates: false,
     temperature: true,
     tools: { supported: true },
+  },
+  cost: {
+    multipliers: [{ factor: { text: 1.1 }, when: { region: { equals: 'us' } } }],
+    text: {
+      input: { cache: { read: 0.3, write: { '1h': 6, '5m': 3.75 } }, price: 3 },
+      output: { price: 15 },
+    },
+    web_search: { price: 10 },
   },
   family: 'claude-sonnet',
   id: 'claude-sonnet-4-6',

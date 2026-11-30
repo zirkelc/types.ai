@@ -14,6 +14,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 100,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
  * @reasoning effort `low`, `medium`, `high`
+ * @cost input $2, output $8 per 1M tokens
  */
 export const model = {
   api: {
@@ -41,6 +42,14 @@ export const model = {
     system_updates: true,
     temperature: false,
     tools: { supported: true },
+  },
+  cost: {
+    multipliers: [
+      { factor: { text: 1.75 }, when: { service_tier: { equals: 'priority' } } },
+      { factor: { text: 0.5 }, when: { service_tier: { equals: 'flex' } } },
+    ],
+    text: { input: { cache: { read: 0.5 }, price: 2 }, output: { price: 8 } },
+    web_search: { price: 10 },
   },
   family: 'o',
   id: 'o3',

@@ -14,6 +14,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
  * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`, toggle
+ * @cost input $0.1, output $0.5 per 1M tokens
  */
 export const model = {
   api: {
@@ -52,6 +53,24 @@ export const model = {
     tools: { supported: true },
     top_k: false,
     top_p: false,
+  },
+  cost: {
+    multipliers: [{ factor: { text: 1.1 }, when: { region: { equals: 'us' } } }],
+    text: {
+      input: {
+        cache: { read: 0.01, write: { '1h': 0.2, '5m': 0.125 } },
+        overrides: [
+          {
+            cache: { read: 0.05, write: { '1h': 1, '5m': 0.625 } },
+            price: 0.5,
+            when: { context: { gt: 100000 } },
+          },
+        ],
+        price: 0.1,
+      },
+      output: { overrides: [{ price: 2.5, when: { context: { gt: 100000 } } }], price: 0.5 },
+    },
+    web_search: { price: 10 },
   },
   family: 'claude-haiku',
   id: 'claude-haiku-5-5',

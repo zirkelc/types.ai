@@ -13,6 +13,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 65,536 tokens
  * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm -> text
  * @reasoning effort `minimal`, `low`, `medium`, `high` (default effort `high`)
+ * @cost input $1, output $5 per 1M tokens
  */
 export const model = {
   api: {
@@ -49,6 +50,12 @@ export const model = {
     tools: { supported: true },
     top_k: true,
     top_p: true,
+  },
+  cost: {
+    audio: { input: { cache: { read: 0.1, storage: 0.5 }, price: 1 } },
+    multipliers: [{ factor: { audio: 2, text: 2 }, when: { date: { gte: '2027-01-01' } } }],
+    text: { input: { cache: { read: 0.1, storage: 0.5 }, price: 1 }, output: { price: 5 } },
+    web_search: { price: 14 },
   },
   family: 'gemini-robotics-er',
   id: 'gemini-robotics-er-2-preview',

@@ -13,6 +13,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @context 128,000 tokens
  * @maxOutput 16,384 tokens
  * @modalities text, audio/wav, audio/mpeg -> text, audio/wav, audio/aac, audio/mpeg, audio/flac, audio/opus, audio/pcm
+ * @cost input $2.5, output $10 per 1M tokens
  */
 export const model = {
   api: {
@@ -30,6 +31,10 @@ export const model = {
     tools: { supported: true },
     top_k: false,
     top_p: true,
+  },
+  cost: {
+    audio: { input: { price: 32 }, output: { price: 64 } },
+    text: { input: { price: 2.5 }, output: { price: 10 } },
   },
   family: 'gpt-audio',
   id: 'gpt-audio-1.5',

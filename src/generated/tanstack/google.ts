@@ -56,6 +56,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, application/pdf -> text
    * @reasoning toggle, budget 0-24,576 tokens (default toggle `true`)
+   * @cost input $0.3, output $2.5 per 1M tokens
    */
   'gemini-2.5-flash': GenerateContentSubType<'gemini-2.5-flash'>;
   /**
@@ -69,6 +70,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, application/pdf -> text
    * @reasoning toggle, budget 512-24,576 tokens (default toggle `false`)
+   * @cost input $0.1, output $0.4 per 1M tokens
    */
   'gemini-2.5-flash-lite': GenerateContentSubType<'gemini-2.5-flash-lite'>;
   /**
@@ -82,6 +84,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, application/pdf -> text
    * @reasoning budget 128-32,768 tokens
+   * @cost input $1.25, output $10 per 1M tokens
    */
   'gemini-2.5-pro': GenerateContentSubType<'gemini-2.5-pro'>;
   /**
@@ -95,6 +98,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high` (default effort `high`)
+   * @cost input $0.5, output $3 per 1M tokens
    */
   'gemini-3-flash-preview': GenerateContentSubType<'gemini-3-flash-preview'>;
   /**
@@ -108,6 +112,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $0.25, output $1.5 per 1M tokens
    */
   'gemini-3.1-flash-lite': GenerateContentSubType<'gemini-3.1-flash-lite'>;
   /**
@@ -136,6 +141,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high` (default effort `high`)
+   * @cost input $2, output $12 per 1M tokens
    */
   'gemini-3.1-pro-preview': GenerateContentSubType<'gemini-3.1-pro-preview'>;
   /**
@@ -149,6 +155,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`
+   * @cost input $2, output $12 per 1M tokens
    */
   'gemini-3.1-pro-preview-customtools': GenerateContentSubType<'gemini-3.1-pro-preview-customtools'>;
   /**
@@ -162,6 +169,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $1.5, output $9 per 1M tokens
    */
   'gemini-3.5-flash': GenerateContentSubType<'gemini-3.5-flash'>;
   /**
@@ -175,6 +183,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high` (default effort `minimal`)
+   * @cost input $0.3, output $2.5 per 1M tokens
    */
   'gemini-3.5-flash-lite': GenerateContentSubType<'gemini-3.5-flash-lite'>;
   /**
@@ -188,6 +197,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high` (default effort `medium`)
+   * @cost input $0.75, output $3.75 per 1M tokens
    */
   'gemini-3.6-flash': GenerateContentSubType<'gemini-3.6-flash'>;
   /**
@@ -201,6 +211,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`
+   * @cost input $0.75, output $3.75 per 1M tokens
    */
   'gemini-3.7-flash': GenerateContentSubType<'gemini-3.7-flash'>;
   /**
@@ -213,6 +224,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high` (default effort `medium`)
+   * @cost input $0.75, output $3.75 per 1M tokens
    */
   'gemini-3.8-flash': GenerateContentSubType<'gemini-3.8-flash'>;
   /**
@@ -226,6 +238,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 32,768 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high` (default effort `medium`)
+   * @cost input $2, output $10 per 1M tokens
    */
   'gemini-4-argon': PatchLoose<
     GenerateContentSubType<'gemini-4-argon'>,
@@ -242,6 +255,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 32,768 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high` (default effort `medium`)
+   * @cost input $2, output $10 per 1M tokens
    */
   'gemini-4-carbon': PatchLoose<
     GenerateContentSubType<'gemini-4-carbon'>,
@@ -258,6 +272,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh` (default effort `high`)
+   * @cost input $1.5, output $7.5 per 1M tokens
    */
   'gemini-4-hydrogen': PatchLoose<
     GenerateContentSubType<'gemini-4-hydrogen'>,
@@ -274,6 +289,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`, `xhigh` (default effort `high`)
+   * @cost input $3, output $15 per 1M tokens
    */
   'gemini-4-neon': PatchLoose<
     GenerateContentSubType<'gemini-4-neon'>,
@@ -290,6 +306,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high`
+   * @cost input $0.75, output $3.75 per 1M tokens
    */
   'gemini-flash-latest': GenerateContentSubType<'gemini-flash-latest'>;
   /**
@@ -303,6 +320,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high`
+   * @cost input $0.3, output $2.5 per 1M tokens
    */
   'gemini-flash-lite-latest': GenerateContentSubType<'gemini-flash-lite-latest'>;
   /**
@@ -316,6 +334,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
    * @reasoning effort `low`, `medium`, `high` (default effort `high`)
+   * @cost input $2, output $12 per 1M tokens
    */
   'gemini-pro-latest': GenerateContentSubType<'gemini-pro-latest'>;
   /**
@@ -328,6 +347,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 65,536 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm -> text
    * @reasoning effort `minimal`, `low`, `medium`, `high` (default effort `high`)
+   * @cost input $1, output $5 per 1M tokens
    */
   'gemini-robotics-er-2-preview': GenerateContentSubType<'gemini-robotics-er-2-preview'>;
   /**
@@ -340,6 +360,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 32,768 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif -> text
    * @reasoning toggle
+   * @cost input $0, output $0 per 1M tokens
    * @openWeights
    */
   'gemma-4-26b-a4b-it': GenerateContentSubType<'gemma-4-26b-a4b-it'>;
@@ -353,6 +374,7 @@ export type GeminiTextProviderOptionsByModelGenerated = {
    * @maxOutput 32,768 tokens
    * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif -> text
    * @reasoning toggle
+   * @cost input $0, output $0 per 1M tokens
    * @openWeights
    */
   'gemma-4-31b-it': GenerateContentSubType<'gemma-4-31b-it'>;

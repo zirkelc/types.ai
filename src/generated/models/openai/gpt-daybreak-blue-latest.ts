@@ -15,6 +15,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
  * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+ * @cost input $4, output $20 per 1M tokens
  */
 export const model = {
   api: {
@@ -47,6 +48,28 @@ export const model = {
     tools: { supported: true },
     top_k: false,
     top_p: true,
+  },
+  cost: {
+    multipliers: [
+      { factor: { text: 2 }, when: { service_tier: { equals: 'priority' } } },
+      { factor: { text: 0.5 }, when: { service_tier: { equals: 'flex' } } },
+      { factor: { text: 1.1 }, when: { not: { region: { equals: 'global' } } } },
+    ],
+    text: {
+      input: {
+        cache: { read: 0.4, write: { '12h': 10, '30m': 5 } },
+        overrides: [
+          {
+            cache: { read: 0.8, write: { '12h': 20, '30m': 10 } },
+            price: 8,
+            when: { context: { gt: 272000 } },
+          },
+        ],
+        price: 4,
+      },
+      output: { overrides: [{ price: 30, when: { context: { gt: 272000 } } }], price: 20 },
+    },
+    web_search: { price: 10 },
   },
   family: 'gpt-sol',
   id: 'gpt-daybreak-blue-latest',

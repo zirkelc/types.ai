@@ -14,6 +14,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 65,536 tokens
  * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text, image
  * @reasoning supported
+ * @cost input $2, output $12 per 1M tokens
  */
 export const model = {
   api: {
@@ -28,6 +29,16 @@ export const model = {
     tools: { supported: true },
     top_k: false,
     top_p: false,
+  },
+  cost: {
+    text: {
+      input: {
+        cache: { read: 0.2 },
+        overrides: [{ cache: { read: 0.4 }, price: 4, when: { context: { gt: 200000 } } }],
+        price: 2,
+      },
+      output: { overrides: [{ price: 18, when: { context: { gt: 200000 } } }], price: 12 },
+    },
   },
   family: 'gemini-deep-research',
   id: 'deep-research-preview-04-2026',

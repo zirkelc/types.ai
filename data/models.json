@@ -80,6 +80,38 @@
               "supported": true
             }
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "region": {
+                    "equals": "us"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 1,
+                  "write": {
+                    "1h": 20,
+                    "5m": 12.5
+                  }
+                },
+                "price": 10
+              },
+              "output": {
+                "price": 50
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "claude-fable",
           "id": "claude-fable-5",
           "last_updated": "2026-06-09",
@@ -179,6 +211,38 @@
             },
             "top_k": false,
             "top_p": false
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "region": {
+                    "equals": "us"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.25,
+                  "write": {
+                    "1h": 20,
+                    "5m": 12.5
+                  }
+                },
+                "price": 10
+              },
+              "output": {
+                "price": 50
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
           },
           "family": "claude-fable",
           "id": "claude-fable-5-1",
@@ -284,6 +348,48 @@
             "top_k": false,
             "top_p": false
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "fast"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "region": {
+                    "equals": "us"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.2,
+                  "write": {
+                    "1h": 16,
+                    "5m": 10
+                  }
+                },
+                "price": 8
+              },
+              "output": {
+                "price": 40
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "claude-fable",
           "id": "claude-fable-5-2",
           "knowledge": "2026-06",
@@ -379,6 +485,26 @@
             "top_k": true,
             "top_p": true
           },
+          "cost": {
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.1,
+                  "write": {
+                    "1h": 2,
+                    "5m": 1.25
+                  }
+                },
+                "price": 1
+              },
+              "output": {
+                "price": 5
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "claude-haiku",
           "id": "claude-haiku-4-5",
           "knowledge": "2025-02-28",
@@ -470,6 +596,26 @@
             "temperature": true,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.1,
+                  "write": {
+                    "1h": 2,
+                    "5m": 1.25
+                  }
+                },
+                "price": 1
+              },
+              "output": {
+                "price": 5
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "claude-haiku",
@@ -578,6 +724,65 @@
             "top_k": false,
             "top_p": false
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "region": {
+                    "equals": "us"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.01,
+                  "write": {
+                    "1h": 0.2,
+                    "5m": 0.125
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.05,
+                      "write": {
+                        "1h": 1,
+                        "5m": 0.625
+                      }
+                    },
+                    "price": 0.5,
+                    "when": {
+                      "context": {
+                        "gt": 100000
+                      }
+                    }
+                  }
+                ],
+                "price": 0.1
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 2.5,
+                    "when": {
+                      "context": {
+                        "gt": 100000
+                      }
+                    }
+                  }
+                ],
+                "price": 0.5
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "claude-haiku",
           "id": "claude-haiku-5-5",
           "knowledge": "2026-06",
@@ -678,6 +883,26 @@
             "top_k": true,
             "top_p": true
           },
+          "cost": {
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.5,
+                  "write": {
+                    "1h": 10,
+                    "5m": 6.25
+                  }
+                },
+                "price": 5
+              },
+              "output": {
+                "price": 25
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "claude-opus",
           "id": "claude-opus-4-5",
           "knowledge": "2025-05",
@@ -774,6 +999,26 @@
             "temperature": true,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.5,
+                  "write": {
+                    "1h": 10,
+                    "5m": 6.25
+                  }
+                },
+                "price": 5
+              },
+              "output": {
+                "price": 25
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "claude-opus",
@@ -875,6 +1120,38 @@
               "supported": true
             }
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "region": {
+                    "equals": "us"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.5,
+                  "write": {
+                    "1h": 10,
+                    "5m": 6.25
+                  }
+                },
+                "price": 5
+              },
+              "output": {
+                "price": 25
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "claude-opus",
           "id": "claude-opus-4-6",
           "knowledge": "2025-05-31",
@@ -970,6 +1247,38 @@
             "temperature": false,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "region": {
+                    "equals": "us"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.5,
+                  "write": {
+                    "1h": 10,
+                    "5m": 6.25
+                  }
+                },
+                "price": 5
+              },
+              "output": {
+                "price": 25
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "claude-opus",
@@ -1075,6 +1384,48 @@
             "temperature": false,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "fast"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "region": {
+                    "equals": "us"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.5,
+                  "write": {
+                    "1h": 10,
+                    "5m": 6.25
+                  }
+                },
+                "price": 5
+              },
+              "output": {
+                "price": 25
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "claude-opus",
@@ -1185,6 +1536,48 @@
             "top_k": false,
             "top_p": false
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "fast"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "region": {
+                    "equals": "us"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.5,
+                  "write": {
+                    "1h": 10,
+                    "5m": 6.25
+                  }
+                },
+                "price": 5
+              },
+              "output": {
+                "price": 25
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "claude-opus",
           "id": "claude-opus-5",
           "knowledge": "2026-05",
@@ -1289,6 +1682,48 @@
             "top_k": false,
             "top_p": false
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "fast"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "region": {
+                    "equals": "us"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.2,
+                  "write": {
+                    "1h": 8,
+                    "5m": 5
+                  }
+                },
+                "price": 4
+              },
+              "output": {
+                "price": 20
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "claude-opus",
           "id": "claude-opus-5-5",
           "knowledge": "2026-06",
@@ -1384,6 +1819,26 @@
             "top_k": true,
             "top_p": true
           },
+          "cost": {
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.3,
+                  "write": {
+                    "1h": 6,
+                    "5m": 3.75
+                  }
+                },
+                "price": 3
+              },
+              "output": {
+                "price": 15
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "claude-sonnet",
           "id": "claude-sonnet-4-5",
           "knowledge": "2025-07-31",
@@ -1476,6 +1931,26 @@
             "temperature": true,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.3,
+                  "write": {
+                    "1h": 6,
+                    "5m": 3.75
+                  }
+                },
+                "price": 3
+              },
+              "output": {
+                "price": 15
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "claude-sonnet",
@@ -1578,6 +2053,38 @@
               "supported": true
             }
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "region": {
+                    "equals": "us"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.3,
+                  "write": {
+                    "1h": 6,
+                    "5m": 3.75
+                  }
+                },
+                "price": 3
+              },
+              "output": {
+                "price": 15
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "claude-sonnet",
           "id": "claude-sonnet-4-6",
           "knowledge": "2025-08-31",
@@ -1675,6 +2182,38 @@
             "temperature": false,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "region": {
+                    "equals": "us"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.2,
+                  "write": {
+                    "1h": 4,
+                    "5m": 2.5
+                  }
+                },
+                "price": 2
+              },
+              "output": {
+                "price": 10
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "claude-sonnet",
@@ -1778,6 +2317,38 @@
             "top_k": false,
             "top_p": false
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "region": {
+                    "equals": "us"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.1,
+                  "write": {
+                    "1h": 4,
+                    "5m": 2.5
+                  }
+                },
+                "price": 2
+              },
+              "output": {
+                "price": 10
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "claude-sonnet",
           "id": "claude-sonnet-5-5",
           "knowledge": "2026-06",
@@ -1839,6 +2410,42 @@
             },
             "top_k": false,
             "top_p": false
+          },
+          "cost": {
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.2
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.4
+                    },
+                    "price": 4,
+                    "when": {
+                      "context": {
+                        "gt": 200000
+                      }
+                    }
+                  }
+                ],
+                "price": 2
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 18,
+                    "when": {
+                      "context": {
+                        "gt": 200000
+                      }
+                    }
+                  }
+                ],
+                "price": 12
+              }
+            }
           },
           "family": "gemini-deep-research-max",
           "id": "deep-research-max-preview-04-2026",
@@ -1918,6 +2525,42 @@
             },
             "top_k": false,
             "top_p": false
+          },
+          "cost": {
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.2
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.4
+                    },
+                    "price": 4,
+                    "when": {
+                      "context": {
+                        "gt": 200000
+                      }
+                    }
+                  }
+                ],
+                "price": 2
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 18,
+                    "when": {
+                      "context": {
+                        "gt": 200000
+                      }
+                    }
+                  }
+                ],
+                "price": 12
+              }
+            }
           },
           "family": "gemini-deep-research",
           "id": "deep-research-preview-04-2026",
@@ -2108,6 +2751,67 @@
             "top_k": true,
             "top_p": true
           },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.1,
+                  "storage": 1
+                },
+                "price": 1
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": 1.8,
+                  "text": 1.8
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": {
+                    "input": {
+                      "price": 0.5
+                    }
+                  },
+                  "text": {
+                    "input": {
+                      "price": 0.5
+                    },
+                    "output": {
+                      "price": 0.5
+                    }
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.03,
+                  "storage": 1
+                },
+                "price": 0.3
+              },
+              "output": {
+                "price": 2.5
+              }
+            },
+            "web_search": {
+              "price": 35
+            }
+          },
           "family": "gemini-flash",
           "id": "gemini-2.5-flash",
           "knowledge": "2025-01",
@@ -2242,6 +2946,67 @@
             "top_k": true,
             "top_p": true
           },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.03,
+                  "storage": 1
+                },
+                "price": 0.3
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": 1.8,
+                  "text": 1.8
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": {
+                    "input": {
+                      "price": 0.5
+                    }
+                  },
+                  "text": {
+                    "input": {
+                      "price": 0.5
+                    },
+                    "output": {
+                      "price": 0.5
+                    }
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.01,
+                  "storage": 1
+                },
+                "price": 0.1
+              },
+              "output": {
+                "price": 0.4
+              }
+            },
+            "web_search": {
+              "price": 35
+            }
+          },
           "family": "gemini-flash-lite",
           "id": "gemini-2.5-flash-lite",
           "knowledge": "2025-01",
@@ -2372,6 +3137,75 @@
             },
             "top_k": true,
             "top_p": true
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.8
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": {
+                    "input": {
+                      "price": 0.5
+                    },
+                    "output": {
+                      "price": 0.5
+                    }
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.125,
+                  "storage": 4.5
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.25
+                    },
+                    "price": 2.5,
+                    "when": {
+                      "context": {
+                        "gt": 200000
+                      }
+                    }
+                  }
+                ],
+                "price": 1.25
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 15,
+                    "when": {
+                      "context": {
+                        "gt": 200000
+                      }
+                    }
+                  }
+                ],
+                "price": 10
+              }
+            },
+            "web_search": {
+              "price": 35
+            }
           },
           "family": "gemini-pro",
           "id": "gemini-2.5-pro",
@@ -2508,6 +3342,67 @@
             "top_k": true,
             "top_p": true
           },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.1,
+                  "storage": 1
+                },
+                "price": 1
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": 1.8,
+                  "text": 1.8
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": {
+                    "input": {
+                      "price": 0.5
+                    }
+                  },
+                  "text": {
+                    "input": {
+                      "price": 0.5
+                    },
+                    "output": {
+                      "price": 0.5
+                    }
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.05,
+                  "storage": 1
+                },
+                "price": 0.5
+              },
+              "output": {
+                "price": 3
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
+          },
           "family": "gemini-flash",
           "id": "gemini-3-flash-preview",
           "knowledge": "2025-01",
@@ -2638,6 +3533,56 @@
             },
             "top_k": true,
             "top_p": true
+          },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.05,
+                  "storage": 1
+                },
+                "price": 0.5
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": 1.8,
+                  "text": 1.8
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": 0.5,
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.025,
+                  "storage": 1
+                },
+                "price": 0.25
+              },
+              "output": {
+                "price": 1.5
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
           },
           "family": "gemini-flash-lite",
           "id": "gemini-3.1-flash-lite",
@@ -2907,6 +3852,75 @@
             "top_k": true,
             "top_p": true
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.8
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": {
+                    "input": {
+                      "price": 0.5
+                    },
+                    "output": {
+                      "price": 0.5
+                    }
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.2,
+                  "storage": 4.5
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.4
+                    },
+                    "price": 4,
+                    "when": {
+                      "context": {
+                        "gt": 200000
+                      }
+                    }
+                  }
+                ],
+                "price": 2
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 18,
+                    "when": {
+                      "context": {
+                        "gt": 200000
+                      }
+                    }
+                  }
+                ],
+                "price": 12
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
+          },
           "family": "gemini-pro",
           "id": "gemini-3.1-pro-preview",
           "knowledge": "2025-01",
@@ -3036,6 +4050,75 @@
             },
             "top_k": true,
             "top_p": true
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.8
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": {
+                    "input": {
+                      "price": 0.5
+                    },
+                    "output": {
+                      "price": 0.5
+                    }
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.2,
+                  "storage": 4.5
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.4
+                    },
+                    "price": 4,
+                    "when": {
+                      "context": {
+                        "gt": 200000
+                      }
+                    }
+                  }
+                ],
+                "price": 2
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 18,
+                    "when": {
+                      "context": {
+                        "gt": 200000
+                      }
+                    }
+                  }
+                ],
+                "price": 12
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
           },
           "family": "gemini-pro",
           "id": "gemini-3.1-pro-preview-customtools",
@@ -3167,6 +4250,27 @@
             },
             "top_k": true,
             "top_p": true
+          },
+          "cost": {
+            "audio": {
+              "input": {
+                "price": 1.5
+              }
+            },
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.15
+                },
+                "price": 1.5
+              },
+              "output": {
+                "price": 9
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
           },
           "family": "gemini-flash",
           "id": "gemini-3.5-flash",
@@ -3302,6 +4406,86 @@
             },
             "top_k": true,
             "top_p": true
+          },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.03,
+                  "storage": 1
+                },
+                "price": 0.3
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": {
+                    "input": {
+                      "cache": {
+                        "read": 1.6666666666666667
+                      },
+                      "price": 1.8
+                    }
+                  },
+                  "text": {
+                    "input": {
+                      "cache": {
+                        "read": 1.6666666666666667
+                      },
+                      "price": 1.8
+                    },
+                    "output": 1.8
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": {
+                    "input": {
+                      "cache": {
+                        "read": 0.6666666666666666
+                      },
+                      "price": 0.5
+                    }
+                  },
+                  "text": {
+                    "input": {
+                      "cache": {
+                        "read": 0.6666666666666666
+                      },
+                      "price": 0.5
+                    },
+                    "output": 0.5
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.03,
+                  "storage": 1
+                },
+                "price": 0.3
+              },
+              "output": {
+                "price": 2.5
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
           },
           "family": "gemini-flash-lite",
           "id": "gemini-3.5-flash-lite",
@@ -3440,6 +4624,97 @@
             "top_k": true,
             "top_p": true
           },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.075,
+                  "storage": 0.5
+                },
+                "price": 0.75
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": {
+                    "input": {
+                      "cache": {
+                        "read": 1.8
+                      },
+                      "price": 1.8
+                    }
+                  },
+                  "text": {
+                    "input": {
+                      "cache": {
+                        "read": 1.8
+                      },
+                      "price": 1.8
+                    },
+                    "output": 1.8
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": {
+                    "input": {
+                      "cache": {
+                        "read": 0.5
+                      },
+                      "price": 0.5
+                    }
+                  },
+                  "text": {
+                    "input": {
+                      "cache": {
+                        "read": 0.5
+                      },
+                      "price": 0.5
+                    },
+                    "output": 0.5
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": 2,
+                  "text": 2
+                },
+                "when": {
+                  "date": {
+                    "gte": "2027-01-01"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.075,
+                  "storage": 0.5
+                },
+                "price": 0.75
+              },
+              "output": {
+                "price": 3.75
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
+          },
           "family": "gemini-flash",
           "id": "gemini-3.6-flash",
           "knowledge": "2026-03",
@@ -3569,6 +4844,40 @@
             },
             "top_k": true,
             "top_p": true
+          },
+          "cost": {
+            "audio": {
+              "input": {
+                "price": 0.75
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": 2,
+                  "text": 2
+                },
+                "when": {
+                  "date": {
+                    "gte": "2027-01-01"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.075
+                },
+                "price": 0.75
+              },
+              "output": {
+                "price": 3.75
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
           },
           "family": "gemini-flash",
           "id": "gemini-3.7-flash",
@@ -3706,6 +5015,97 @@
             "top_k": true,
             "top_p": true
           },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.075,
+                  "storage": 0.5
+                },
+                "price": 0.75
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": {
+                    "input": {
+                      "cache": {
+                        "read": 1.8
+                      },
+                      "price": 1.8
+                    }
+                  },
+                  "text": {
+                    "input": {
+                      "cache": {
+                        "read": 1.8
+                      },
+                      "price": 1.8
+                    },
+                    "output": 1.8
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": {
+                    "input": {
+                      "cache": {
+                        "read": 0.5
+                      },
+                      "price": 0.5
+                    }
+                  },
+                  "text": {
+                    "input": {
+                      "cache": {
+                        "read": 0.5
+                      },
+                      "price": 0.5
+                    },
+                    "output": 0.5
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": 2,
+                  "text": 2
+                },
+                "when": {
+                  "date": {
+                    "gte": "2027-01-01"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.075,
+                  "storage": 0.5
+                },
+                "price": 0.75
+              },
+              "output": {
+                "price": 3.75
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
+          },
           "family": "gemini-flash",
           "id": "gemini-3.8-flash",
           "last_updated": "2026-09-02",
@@ -3839,6 +5239,65 @@
             },
             "top_k": false,
             "top_p": false
+          },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.1
+                },
+                "price": 2
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": 1.8,
+                  "text": 1.8
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": 0.5,
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": 2,
+                  "text": 2
+                },
+                "when": {
+                  "date": {
+                    "gte": "2026-12-01"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.1
+                },
+                "price": 2
+              },
+              "output": {
+                "price": 10
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
           },
           "family": "gemini",
           "id": "gemini-4-argon",
@@ -3974,6 +5433,65 @@
             },
             "top_k": false,
             "top_p": false
+          },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.1
+                },
+                "price": 2
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": 1.8,
+                  "text": 1.8
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": 0.5,
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": 2,
+                  "text": 2
+                },
+                "when": {
+                  "date": {
+                    "gte": "2026-12-01"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.1
+                },
+                "price": 2
+              },
+              "output": {
+                "price": 10
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
           },
           "family": "gemini",
           "id": "gemini-4-carbon",
@@ -4111,6 +5629,54 @@
             "top_k": false,
             "top_p": false
           },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.075
+                },
+                "price": 1.5
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": 1.8,
+                  "text": 1.8
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": 0.5,
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.075
+                },
+                "price": 1.5
+              },
+              "output": {
+                "price": 7.5
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
+          },
           "family": "gemini",
           "id": "gemini-4-hydrogen",
           "knowledge": "2026-03",
@@ -4247,6 +5813,54 @@
             "top_k": false,
             "top_p": false
           },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.15
+                },
+                "price": 3
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": 1.8,
+                  "text": 1.8
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": 0.5,
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.15
+                },
+                "price": 3
+              },
+              "output": {
+                "price": 15
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
+          },
           "family": "gemini",
           "id": "gemini-4-neon",
           "knowledge": "2026-03",
@@ -4372,6 +5986,97 @@
             },
             "top_k": true,
             "top_p": true
+          },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.075,
+                  "storage": 0.5
+                },
+                "price": 0.75
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": {
+                    "input": {
+                      "cache": {
+                        "read": 1.8
+                      },
+                      "price": 1.8
+                    }
+                  },
+                  "text": {
+                    "input": {
+                      "cache": {
+                        "read": 1.8
+                      },
+                      "price": 1.8
+                    },
+                    "output": 1.8
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": {
+                    "input": {
+                      "cache": {
+                        "read": 0.5
+                      },
+                      "price": 0.5
+                    }
+                  },
+                  "text": {
+                    "input": {
+                      "cache": {
+                        "read": 0.5
+                      },
+                      "price": 0.5
+                    },
+                    "output": 0.5
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": 2,
+                  "text": 2
+                },
+                "when": {
+                  "date": {
+                    "gte": "2027-01-01"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.075,
+                  "storage": 0.5
+                },
+                "price": 0.75
+              },
+              "output": {
+                "price": 3.75
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
           },
           "family": "gemini-flash",
           "id": "gemini-flash-latest",
@@ -4499,6 +6204,86 @@
             },
             "top_k": true,
             "top_p": true
+          },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.03,
+                  "storage": 1
+                },
+                "price": 0.3
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": {
+                    "input": {
+                      "cache": {
+                        "read": 1.6666666666666667
+                      },
+                      "price": 1.8
+                    }
+                  },
+                  "text": {
+                    "input": {
+                      "cache": {
+                        "read": 1.6666666666666667
+                      },
+                      "price": 1.8
+                    },
+                    "output": 1.8
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "audio": {
+                    "input": {
+                      "cache": {
+                        "read": 0.6666666666666666
+                      },
+                      "price": 0.5
+                    }
+                  },
+                  "text": {
+                    "input": {
+                      "cache": {
+                        "read": 0.6666666666666666
+                      },
+                      "price": 0.5
+                    },
+                    "output": 0.5
+                  }
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.03,
+                  "storage": 1
+                },
+                "price": 0.3
+              },
+              "output": {
+                "price": 2.5
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
           },
           "family": "gemini-flash-lite",
           "id": "gemini-flash-lite-latest",
@@ -4632,6 +6417,46 @@
             "top_k": true,
             "top_p": true
           },
+          "cost": {
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.2,
+                  "storage": 4.5
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.4
+                    },
+                    "price": 4,
+                    "when": {
+                      "context": {
+                        "gt": 200000
+                      }
+                    }
+                  }
+                ],
+                "price": 2
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 18,
+                    "when": {
+                      "context": {
+                        "gt": 200000
+                      }
+                    }
+                  }
+                ],
+                "price": 12
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
+          },
           "family": "gemini-pro",
           "id": "gemini-pro-latest",
           "knowledge": "2025-01",
@@ -4763,6 +6588,45 @@
             "top_k": true,
             "top_p": true
           },
+          "cost": {
+            "audio": {
+              "input": {
+                "cache": {
+                  "read": 0.1,
+                  "storage": 0.5
+                },
+                "price": 1
+              }
+            },
+            "multipliers": [
+              {
+                "factor": {
+                  "audio": 2,
+                  "text": 2
+                },
+                "when": {
+                  "date": {
+                    "gte": "2027-01-01"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.1,
+                  "storage": 0.5
+                },
+                "price": 1
+              },
+              "output": {
+                "price": 5
+              }
+            },
+            "web_search": {
+              "price": 14
+            }
+          },
           "family": "gemini-robotics-er",
           "id": "gemini-robotics-er-2-preview",
           "last_updated": "2026-07-30",
@@ -4879,6 +6743,16 @@
             "top_k": true,
             "top_p": true
           },
+          "cost": {
+            "text": {
+              "input": {
+                "price": 0
+              },
+              "output": {
+                "price": 0
+              }
+            }
+          },
           "family": "gemma",
           "id": "gemma-4-26b-a4b-it",
           "last_updated": "2026-04-02",
@@ -4972,6 +6846,16 @@
             },
             "top_k": true,
             "top_p": true
+          },
+          "cost": {
+            "text": {
+              "input": {
+                "price": 0
+              },
+              "output": {
+                "price": 0
+              }
+            }
           },
           "family": "gemma",
           "id": "gemma-4-31b-it",
@@ -5072,6 +6956,36 @@
             },
             "top_k": false,
             "top_p": false
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.5
+                },
+                "price": 5
+              },
+              "output": {
+                "price": 30
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
           },
           "family": "gpt",
           "id": "chat-latest",
@@ -5345,6 +7259,34 @@
               "supported": true
             }
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.75
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.5
+                },
+                "price": 2
+              },
+              "output": {
+                "price": 8
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt",
           "id": "gpt-4.1",
           "knowledge": "2024-04",
@@ -5428,6 +7370,34 @@
             "temperature": true,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.75
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.1
+                },
+                "price": 0.4
+              },
+              "output": {
+                "price": 1.6
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "gpt-mini",
@@ -5600,6 +7570,34 @@
               "supported": true
             }
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.7
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 1.25
+                },
+                "price": 2.5
+              },
+              "output": {
+                "price": 10
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt",
           "id": "gpt-4o",
           "knowledge": "2023-09",
@@ -5748,6 +7746,19 @@
               "supported": true
             }
           },
+          "cost": {
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 1.25
+                },
+                "price": 2.5
+              },
+              "output": {
+                "price": 10
+              }
+            }
+          },
           "family": "gpt",
           "id": "gpt-4o-2024-08-06",
           "knowledge": "2023-09",
@@ -5827,6 +7838,19 @@
             "temperature": true,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 1.25
+                },
+                "price": 2.5
+              },
+              "output": {
+                "price": 10
+              }
             }
           },
           "family": "gpt",
@@ -5911,6 +7935,34 @@
             "temperature": true,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.6666666667
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.075
+                },
+                "price": 0.15
+              },
+              "output": {
+                "price": 0.6
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "gpt-mini",
@@ -6020,6 +8072,44 @@
             "top_k": false,
             "top_p": false
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.125
+                },
+                "price": 1.25
+              },
+              "output": {
+                "price": 10
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt",
           "id": "gpt-5",
           "knowledge": "2024-09-30",
@@ -6120,6 +8210,44 @@
             "temperature": false,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.8
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.025
+                },
+                "price": 0.25
+              },
+              "output": {
+                "price": 2
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "gpt-mini",
@@ -6223,6 +8351,34 @@
               "supported": true
             }
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.005
+                },
+                "price": 0.05
+              },
+              "output": {
+                "price": 0.4
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt-nano",
           "id": "gpt-5-nano",
           "knowledge": "2024-05-30",
@@ -6291,6 +8447,19 @@
               "supported": true
             }
           },
+          "cost": {
+            "text": {
+              "input": {
+                "price": 15
+              },
+              "output": {
+                "price": 120
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt-pro",
           "id": "gpt-5-pro",
           "knowledge": "2024-09-30",
@@ -6338,6 +8507,19 @@
             },
             "top_k": false,
             "top_p": false
+          },
+          "cost": {
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.125
+                },
+                "price": 1.25
+              },
+              "output": {
+                "price": 10
+              }
+            }
           },
           "family": "gpt",
           "id": "gpt-5-search-api",
@@ -6436,6 +8618,44 @@
             "temperature": true,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.125
+                },
+                "price": 1.25
+              },
+              "output": {
+                "price": 10
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "gpt",
@@ -6544,6 +8764,44 @@
               "supported": true
             }
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.175
+                },
+                "price": 1.75
+              },
+              "output": {
+                "price": 14
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt",
           "id": "gpt-5.2",
           "knowledge": "2025-08-31",
@@ -6612,6 +8870,19 @@
             "temperature": false,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "text": {
+              "input": {
+                "price": 21
+              },
+              "output": {
+                "price": 168
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "gpt-pro",
@@ -6692,6 +8963,34 @@
             "temperature": true,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.175
+                },
+                "price": 1.75
+              },
+              "output": {
+                "price": 14
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "gpt-codex",
@@ -6862,6 +9161,79 @@
               "supported": true
             }
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.25
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.5
+                    },
+                    "price": 5,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 2.5
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 22.5,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 15
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt",
           "id": "gpt-5.4",
           "knowledge": "2025-08-31",
@@ -6967,6 +9339,56 @@
               "supported": true
             }
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.075
+                },
+                "price": 0.75
+              },
+              "output": {
+                "price": 4.5
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt-mini",
           "id": "gpt-5.4-mini",
           "knowledge": "2025-08-31",
@@ -7069,6 +9491,46 @@
               "supported": true
             }
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.02
+                },
+                "price": 0.2
+              },
+              "output": {
+                "price": 1.25
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt-nano",
           "id": "gpt-5.4-nano",
           "knowledge": "2025-08-31",
@@ -7141,6 +9603,63 @@
             "temperature": false,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "overrides": [
+                  {
+                    "price": 60,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 30
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 270,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 180
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "gpt-pro",
@@ -7252,6 +9771,79 @@
             "top_k": false,
             "top_p": true
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.5
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 1
+                    },
+                    "price": 10,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 5
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 45,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 30
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt",
           "id": "gpt-5.5",
           "knowledge": "2025-12-01",
@@ -7325,6 +9917,63 @@
             "temperature": false,
             "tools": {
               "supported": true
+            }
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "overrides": [
+                  {
+                    "price": 60,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 30
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 270,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 180
+              }
+            },
+            "web_search": {
+              "price": 10
             }
           },
           "family": "gpt-pro",
@@ -7448,6 +10097,87 @@
             "top_k": false,
             "top_p": true
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.4,
+                  "write": {
+                    "12h": 10,
+                    "30m": 5
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.8,
+                      "write": {
+                        "12h": 20,
+                        "30m": 10
+                      }
+                    },
+                    "price": 8,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 4
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 30,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 20
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt-sol",
           "id": "gpt-5.6",
           "knowledge": "2026-02-16",
@@ -7541,6 +10271,40 @@
             },
             "top_k": false,
             "top_p": false
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 1.25,
+                  "write": {
+                    "12h": 31.25,
+                    "30m": 15.625
+                  }
+                },
+                "price": 12.5
+              },
+              "output": {
+                "price": 75
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
           },
           "family": "gpt",
           "id": "gpt-5.6-cyber",
@@ -7661,6 +10425,87 @@
             },
             "top_k": false,
             "top_p": true
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.02,
+                  "write": {
+                    "12h": 0.5,
+                    "30m": 0.25
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.04,
+                      "write": {
+                        "12h": 1,
+                        "30m": 0.5
+                      }
+                    },
+                    "price": 0.4,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 0.2
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 1.8,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 1.2
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
           },
           "family": "gpt-luna",
           "id": "gpt-5.6-luna",
@@ -7783,6 +10628,87 @@
             "top_k": false,
             "top_p": true
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.4,
+                  "write": {
+                    "12h": 10,
+                    "30m": 5
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.8,
+                      "write": {
+                        "12h": 20,
+                        "30m": 10
+                      }
+                    },
+                    "price": 8,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 4
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 30,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 20
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt-sol",
           "id": "gpt-5.6-sol",
           "knowledge": "2026-02-16",
@@ -7904,6 +10830,87 @@
             "top_k": false,
             "top_p": true
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.2,
+                  "write": {
+                    "12h": 5,
+                    "30m": 2.5
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.4,
+                      "write": {
+                        "12h": 10,
+                        "30m": 5
+                      }
+                    },
+                    "price": 4,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 2
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 18,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 12
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt-terra",
           "id": "gpt-5.6-terra",
           "knowledge": "2026-02-16",
@@ -8024,6 +11031,97 @@
             "top_k": false,
             "top_p": false
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 6
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "ultrafast"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 1,
+                  "write": {
+                    "12h": 25,
+                    "30m": 12.5
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 2,
+                      "write": {
+                        "12h": 50,
+                        "30m": 25
+                      }
+                    },
+                    "price": 20,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 10
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 75,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 50
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt-astra",
           "id": "gpt-6-astra",
           "knowledge": "2026-04-30",
@@ -8120,6 +11218,63 @@
             },
             "top_k": false,
             "top_p": false
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 2,
+                  "write": {
+                    "12h": 50,
+                    "30m": 25
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 4
+                    },
+                    "price": 40,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 20
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 150,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 100
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
           },
           "family": "gpt",
           "id": "gpt-6-cyber",
@@ -8252,6 +11407,87 @@
             "top_k": false,
             "top_p": true
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.01,
+                  "write": {
+                    "12h": 0.25,
+                    "30m": 0.125
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.02,
+                      "write": {
+                        "12h": 0.5,
+                        "30m": 0.25
+                      }
+                    },
+                    "price": 0.2,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 0.1
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 0.75,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 0.5
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt-luna",
           "id": "gpt-6-luna",
           "knowledge": "2026-05-18",
@@ -8373,6 +11609,87 @@
             "top_k": false,
             "top_p": true
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.2,
+                  "write": {
+                    "12h": 5,
+                    "30m": 2.5
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.4,
+                      "write": {
+                        "12h": 10,
+                        "30m": 5
+                      }
+                    },
+                    "price": 4,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 2
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 15,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 10
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt-sol",
           "id": "gpt-6-sol",
           "knowledge": "2026-04-20",
@@ -8492,6 +11809,97 @@
             },
             "top_k": false,
             "top_p": false
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 6
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "ultrafast"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.1,
+                  "write": {
+                    "12h": 5,
+                    "30m": 2.5
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.2,
+                      "write": {
+                        "12h": 10,
+                        "30m": 5
+                      }
+                    },
+                    "price": 4,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 2
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 15,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 10
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
           },
           "family": "gpt-sol",
           "id": "gpt-6.1-sol",
@@ -8614,6 +12022,87 @@
             "top_k": false,
             "top_p": true
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.05,
+                  "write": {
+                    "12h": 2.5,
+                    "30m": 1.25
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.1,
+                      "write": {
+                        "12h": 5,
+                        "30m": 2.5
+                      }
+                    },
+                    "price": 2,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 1
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 7.5,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 5
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt-terra",
           "id": "gpt-6.1-terra",
           "knowledge": "2026-06-01",
@@ -8732,6 +12221,103 @@
             },
             "top_k": false,
             "top_p": false
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 3
+                },
+                "when": {
+                  "date": {
+                    "lt": "2027-03-01"
+                  },
+                  "service_tier": {
+                    "equals": "ultrafast"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 6
+                },
+                "when": {
+                  "date": {
+                    "gte": "2027-03-01"
+                  },
+                  "service_tier": {
+                    "equals": "ultrafast"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.4,
+                  "write": {
+                    "12h": 20,
+                    "30m": 10
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.8,
+                      "write": {
+                        "12h": 40,
+                        "30m": 20
+                      }
+                    },
+                    "price": 16,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 8
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 60,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 40
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
           },
           "family": "gpt-astra",
           "id": "gpt-6.2-astra",
@@ -8852,6 +12438,103 @@
             "top_k": false,
             "top_p": false
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 3
+                },
+                "when": {
+                  "date": {
+                    "lt": "2027-03-01"
+                  },
+                  "service_tier": {
+                    "equals": "ultrafast"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 6
+                },
+                "when": {
+                  "date": {
+                    "gte": "2027-03-01"
+                  },
+                  "service_tier": {
+                    "equals": "ultrafast"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.1,
+                  "write": {
+                    "12h": 5,
+                    "30m": 2.5
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.2,
+                      "write": {
+                        "12h": 10,
+                        "30m": 5
+                      }
+                    },
+                    "price": 4,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 2
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 15,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 10
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt-sol",
           "id": "gpt-6.2-sol",
           "knowledge": "2026-06-01",
@@ -8905,6 +12588,24 @@
             },
             "top_k": false,
             "top_p": true
+          },
+          "cost": {
+            "audio": {
+              "input": {
+                "price": 32
+              },
+              "output": {
+                "price": 64
+              }
+            },
+            "text": {
+              "input": {
+                "price": 2.5
+              },
+              "output": {
+                "price": 10
+              }
+            }
           },
           "family": "gpt-audio",
           "id": "gpt-audio",
@@ -8963,6 +12664,24 @@
             "top_k": false,
             "top_p": true
           },
+          "cost": {
+            "audio": {
+              "input": {
+                "price": 32
+              },
+              "output": {
+                "price": 64
+              }
+            },
+            "text": {
+              "input": {
+                "price": 2.5
+              },
+              "output": {
+                "price": 10
+              }
+            }
+          },
           "family": "gpt-audio",
           "id": "gpt-audio-1.5",
           "knowledge": "2024-09-30",
@@ -9018,6 +12737,24 @@
             },
             "top_k": false,
             "top_p": true
+          },
+          "cost": {
+            "audio": {
+              "input": {
+                "price": 10
+              },
+              "output": {
+                "price": 20
+              }
+            },
+            "text": {
+              "input": {
+                "price": 0.6
+              },
+              "output": {
+                "price": 2.4
+              }
+            }
           },
           "family": "gpt-audio-mini",
           "id": "gpt-audio-mini",
@@ -9120,6 +12857,87 @@
             "top_k": false,
             "top_p": true
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 2
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.4,
+                  "write": {
+                    "12h": 10,
+                    "30m": 5
+                  }
+                },
+                "overrides": [
+                  {
+                    "cache": {
+                      "read": 0.8,
+                      "write": {
+                        "12h": 20,
+                        "30m": 10
+                      }
+                    },
+                    "price": 8,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 4
+              },
+              "output": {
+                "overrides": [
+                  {
+                    "price": 30,
+                    "when": {
+                      "context": {
+                        "gt": 272000
+                      }
+                    }
+                  }
+                ],
+                "price": 20
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "gpt-sol",
           "id": "gpt-daybreak-blue-latest",
           "knowledge": "2026-02-16",
@@ -9213,6 +13031,40 @@
             },
             "top_k": false,
             "top_p": false
+          },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.1
+                },
+                "when": {
+                  "not": {
+                    "region": {
+                      "equals": "global"
+                    }
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 1.25,
+                  "write": {
+                    "12h": 31.25,
+                    "30m": 15.625
+                  }
+                },
+                "price": 12.5
+              },
+              "output": {
+                "price": 75
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
           },
           "family": "gpt",
           "id": "gpt-daybreak-red-latest",
@@ -9458,6 +13310,44 @@
               "supported": true
             }
           },
+          "cost": {
+            "multipliers": [
+              {
+                "factor": {
+                  "text": 1.75
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "priority"
+                  }
+                }
+              },
+              {
+                "factor": {
+                  "text": 0.5
+                },
+                "when": {
+                  "service_tier": {
+                    "equals": "flex"
+                  }
+                }
+              }
+            ],
+            "text": {
+              "input": {
+                "cache": {
+                  "read": 0.5
+                },
+                "price": 2
+              },
+              "output": {
+                "price": 8
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "o",
           "id": "o3",
           "knowledge": "2024-05",
@@ -9606,6 +13496,19 @@
               "supported": true
             }
           },
+          "cost": {
+            "text": {
+              "input": {
+                "price": 20
+              },
+              "output": {
+                "price": 80
+              }
+            },
+            "web_search": {
+              "price": 10
+            }
+          },
           "family": "o-pro",
           "id": "o3-pro",
           "knowledge": "2024-05",
@@ -9738,6 +13641,16 @@
             },
             "top_k": false,
             "top_p": false
+          },
+          "cost": {
+            "text": {
+              "input": {
+                "price": 0
+              },
+              "output": {
+                "price": 0
+              }
+            }
           },
           "family": "omni-moderation",
           "id": "omni-moderation-latest",

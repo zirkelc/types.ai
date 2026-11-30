@@ -12,6 +12,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @context 200,000 tokens
  * @maxOutput 100,000 tokens
  * @modalities text -> text
+ * @cost input $1.25, output $10 per 1M tokens
  */
 export const model = {
   api: { 'chat-completions': { sdk: { aisdk: '@ai-sdk/openai' } } },
@@ -25,6 +26,7 @@ export const model = {
     top_k: false,
     top_p: false,
   },
+  cost: { text: { input: { cache: { read: 0.125 }, price: 1.25 }, output: { price: 10 } } },
   family: 'gpt',
   id: 'gpt-5-search-api',
   last_updated: '2025-10-14',

@@ -13,6 +13,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 32,768 tokens
  * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif -> text
  * @reasoning toggle
+ * @cost input $0, output $0 per 1M tokens
  * @openWeights
  */
 export const model = {
@@ -46,6 +47,7 @@ export const model = {
     top_k: true,
     top_p: true,
   },
+  cost: { text: { input: { price: 0 }, output: { price: 0 } } },
   family: 'gemma',
   id: 'gemma-4-26b-a4b-it',
   last_updated: '2026-04-02',
