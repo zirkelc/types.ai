@@ -57,20 +57,20 @@ describe('diffModel', () => {
 });
 
 describe('diffData', () => {
-  test('should be safe for a new model and not safe for a removed model', () => {
+  test('should be safe for a new model and for a removed model', () => {
     // Arrange
     const before = dataFile({ a: { id: 'a' }, b: { id: 'b' } });
     const added = dataFile({ a: { id: 'a' }, b: { id: 'b' }, c: { id: 'c' } });
     const removed = dataFile({ a: { id: 'a' } });
 
     // Act
-    const safe = diffData({ before, after: added });
-    const unsafe = diffData({ before, after: removed });
+    const withAdded = diffData({ before, after: added });
+    const withRemoved = diffData({ before, after: removed });
 
     // Assert
-    expect(safe.safe).toBe(true);
-    expect(safe.addedModels).toEqual(['openai/c']);
-    expect(unsafe.safe).toBe(false);
-    expect(unsafe.removedModels).toEqual(['openai/b']);
+    expect(withAdded.safe).toBe(true);
+    expect(withAdded.addedModels).toEqual(['openai/c']);
+    expect(withRemoved.safe).toBe(true);
+    expect(withRemoved.removedModels).toEqual(['openai/b']);
   });
 });

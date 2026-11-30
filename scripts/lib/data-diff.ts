@@ -4,10 +4,11 @@ import type { DataFile } from './select';
  * The changes between two data files, classified for the sync PR.
  *
  * A change is a removal when it can make the published types narrower, so that user code that
- * compiled before stops to compile: a removed model or provider, a removed list value (for
- * example a reasoning effort), a flag that changes from `true` to `false`, or a removed field.
- * Removals need a review. All other changes (new models, new values, `false` to `true`, changed
- * names, dates and numbers) are safe.
+ * compiled before stops to compile: a removed list value (for example a reasoning effort), a flag
+ * that changes from `true` to `false`, or a removed field. Removals need a review. A removed model
+ * is safe, because the package follows the models.dev data: the diff lists it, but it needs no
+ * review. All other changes (new models, new values, `false` to `true`, changed names, dates and
+ * numbers) are safe.
  */
 export type DataDiff = {
   addedModels: Array<string>;
@@ -129,7 +130,6 @@ export function diffData({ before, after }: { before: DataFile; after: DataFile 
       }
       if (!next) {
         diff.removedModels.push(id);
-        diff.safe = false;
         continue;
       }
       const { changes, removal } = diffModel({ before: old, after: next });
