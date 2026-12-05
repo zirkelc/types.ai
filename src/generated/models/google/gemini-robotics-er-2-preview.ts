@@ -36,6 +36,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: { explicit: true, implicit: true },
     effort_updates: false,
     reasoning: {

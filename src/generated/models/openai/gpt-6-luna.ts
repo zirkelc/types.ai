@@ -47,6 +47,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: {
       explicit: { max_breakpoints: 4, min_tokens: 1024, ttl: ['30m', '12h'] },
       implicit: { min_tokens: 1024 },

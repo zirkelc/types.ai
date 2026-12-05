@@ -36,6 +36,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: {
       explicit: {
         max_breakpoints: 4,

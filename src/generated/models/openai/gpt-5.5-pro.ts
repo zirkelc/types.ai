@@ -32,6 +32,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: false,
     effort_updates: false,
     reasoning: { effort: ['medium', 'high', 'xhigh'], supported: true },
