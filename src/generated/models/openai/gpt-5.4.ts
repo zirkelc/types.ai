@@ -43,6 +43,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: { implicit: { min_tokens: 1024, ttl: ['24h'] } },
     effort_updates: false,
     prompt_cache_key: true,

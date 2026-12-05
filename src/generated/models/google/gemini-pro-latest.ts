@@ -37,6 +37,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: { explicit: true, implicit: { min_tokens: 4096 } },
     effort_updates: false,
     reasoning: {
@@ -44,6 +45,7 @@ export const model = {
       effort: ['low', 'medium', 'high'],
       supported: true,
     },
+    service_tier: ['flex', 'priority'],
     structured_output: true,
     system_updates: false,
     temperature: true,

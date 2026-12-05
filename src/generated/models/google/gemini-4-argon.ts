@@ -7,6 +7,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @name Gemini 4 Argon
  * @provider Google
  * @family gemini
+ * @status deprecated
  * @released 2026-10-13
  * @updated 2026-10-13
  * @knowledge 2026-03
@@ -14,6 +15,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 32,768 tokens
  * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
  * @reasoning effort `low`, `medium`, `high` (default effort `medium`)
+ * @deprecated The model is deprecated (models.dev).
  */
 export const model = {
   api: {
@@ -37,6 +39,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: { implicit: { min_tokens: 4096 } },
     effort_updates: false,
     reasoning: {
@@ -94,6 +97,7 @@ export const model = {
   name: 'Gemini 4 Argon',
   open_weights: false,
   release_date: '2026-10-13',
+  status: 'deprecated',
   type: 'chat',
 } as const satisfies ModelShape;
 

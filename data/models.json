@@ -47,6 +47,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -82,6 +83,7 @@
           },
           "family": "claude-fable",
           "id": "claude-fable-5",
+          "knowledge": "2026-01-31",
           "last_updated": "2026-06-09",
           "limit": {
             "context": 1000000,
@@ -145,6 +147,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -246,6 +249,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -263,6 +267,10 @@
             },
             "effort_updates": false,
             "reasoning": {
+              "default": {
+                "type": "effort",
+                "value": "high"
+              },
               "effort": [
                 "low",
                 "medium",
@@ -348,6 +356,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -368,7 +377,8 @@
               "budget": {
                 "min": 1024
               },
-              "supported": true
+              "supported": true,
+              "toggle": true
             },
             "structured_output": true,
             "system_updates": false,
@@ -443,6 +453,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -463,7 +474,8 @@
               "budget": {
                 "min": 1024
               },
-              "supported": true
+              "supported": true,
+              "toggle": true
             },
             "structured_output": true,
             "system_updates": false,
@@ -542,6 +554,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -559,6 +572,10 @@
             },
             "effort_updates": false,
             "reasoning": {
+              "default": {
+                "type": "effort",
+                "value": "medium"
+              },
               "effort": [
                 "low",
                 "medium",
@@ -642,6 +659,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -667,7 +685,8 @@
                 "medium",
                 "high"
               ],
-              "supported": true
+              "supported": true,
+              "toggle": true
             },
             "structured_output": true,
             "system_updates": false,
@@ -702,6 +721,7 @@
           "name": "Claude Opus 4.5 (latest)",
           "open_weights": false,
           "release_date": "2025-11-24",
+          "status": "deprecated",
           "type": "chat"
         },
         "claude-opus-4-5-20251101": {
@@ -742,6 +762,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -767,7 +788,8 @@
                 "medium",
                 "high"
               ],
-              "supported": true
+              "supported": true,
+              "toggle": true
             },
             "structured_output": true,
             "system_updates": false,
@@ -779,7 +801,7 @@
           "family": "claude-opus",
           "id": "claude-opus-4-5-20251101",
           "knowledge": "2025-05",
-          "last_updated": "2025-11-01",
+          "last_updated": "2025-11-24",
           "limit": {
             "context": 200000,
             "output": 64000
@@ -800,6 +822,7 @@
           "name": "Claude Opus 4.5",
           "open_weights": false,
           "release_date": "2025-11-24",
+          "status": "deprecated",
           "type": "chat"
         },
         "claude-opus-4-6": {
@@ -840,6 +863,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -866,7 +890,8 @@
                 "high",
                 "max"
               ],
-              "supported": true
+              "supported": true,
+              "toggle": true
             },
             "structured_output": true,
             "system_updates": false,
@@ -939,6 +964,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -963,7 +989,8 @@
                 "xhigh",
                 "max"
               ],
-              "supported": true
+              "supported": true,
+              "toggle": true
             },
             "structured_output": true,
             "system_updates": false,
@@ -1041,6 +1068,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -1065,11 +1093,9 @@
                 "xhigh",
                 "max"
               ],
-              "supported": true
+              "supported": true,
+              "toggle": true
             },
-            "service_tier": [
-              "fast"
-            ],
             "structured_output": true,
             "system_updates": false,
             "temperature": false,
@@ -1147,6 +1173,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -1171,7 +1198,8 @@
                 "xhigh",
                 "max"
               ],
-              "supported": true
+              "supported": true,
+              "toggle": true
             },
             "service_tier": [
               "fast"
@@ -1251,6 +1279,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -1268,6 +1297,10 @@
             },
             "effort_updates": false,
             "reasoning": {
+              "default": {
+                "type": "effort",
+                "value": "medium"
+              },
               "effort": [
                 "low",
                 "medium",
@@ -1315,196 +1348,6 @@
           "release_date": "2026-09-22",
           "type": "chat"
         },
-        "claude-sonnet-4-5": {
-          "api": {
-            "chat-completions": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai-compatible"
-              }
-            },
-            "messages": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "search": true,
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/anthropic"
-              }
-            }
-          },
-          "capabilities": {
-            "cache": {
-              "explicit": {
-                "max_breakpoints": 4,
-                "min_tokens": 1024,
-                "targets": [
-                  "tools",
-                  "system",
-                  "messages"
-                ],
-                "ttl": [
-                  "5m",
-                  "1h"
-                ]
-              }
-            },
-            "effort_updates": false,
-            "reasoning": {
-              "budget": {
-                "min": 1024
-              },
-              "supported": true
-            },
-            "structured_output": true,
-            "system_updates": false,
-            "temperature": true,
-            "tools": {
-              "supported": true
-            },
-            "top_k": true,
-            "top_p": true
-          },
-          "family": "claude-sonnet",
-          "id": "claude-sonnet-4-5",
-          "knowledge": "2025-07-31",
-          "last_updated": "2025-09-29",
-          "limit": {
-            "context": 200000,
-            "output": 64000
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image/jpeg",
-              "image/png",
-              "image/gif",
-              "image/webp",
-              "application/pdf"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "Claude Sonnet 4.5 (latest)",
-          "open_weights": false,
-          "release_date": "2025-09-29",
-          "status": "deprecated",
-          "type": "chat"
-        },
-        "claude-sonnet-4-5-20250929": {
-          "api": {
-            "chat-completions": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai-compatible"
-              }
-            },
-            "messages": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "search": true,
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/anthropic"
-              }
-            }
-          },
-          "capabilities": {
-            "cache": {
-              "explicit": {
-                "max_breakpoints": 4,
-                "min_tokens": 1024,
-                "targets": [
-                  "tools",
-                  "system",
-                  "messages"
-                ],
-                "ttl": [
-                  "5m",
-                  "1h"
-                ]
-              }
-            },
-            "effort_updates": false,
-            "reasoning": {
-              "budget": {
-                "min": 1024
-              },
-              "supported": true
-            },
-            "structured_output": true,
-            "system_updates": false,
-            "temperature": true,
-            "tools": {
-              "supported": true
-            }
-          },
-          "family": "claude-sonnet",
-          "id": "claude-sonnet-4-5-20250929",
-          "knowledge": "2025-07-31",
-          "last_updated": "2025-09-29",
-          "limit": {
-            "context": 200000,
-            "output": 64000
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image/jpeg",
-              "image/png",
-              "image/gif",
-              "image/webp",
-              "application/pdf"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "Claude Sonnet 4.5",
-          "open_weights": false,
-          "release_date": "2025-09-29",
-          "status": "deprecated",
-          "type": "chat"
-        },
         "claude-sonnet-4-6": {
           "api": {
             "chat-completions": {
@@ -1543,6 +1386,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -1569,7 +1413,8 @@
                 "high",
                 "max"
               ],
-              "supported": true
+              "supported": true,
+              "toggle": true
             },
             "structured_output": true,
             "system_updates": false,
@@ -1643,6 +1488,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -1743,6 +1589,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -1760,6 +1607,10 @@
             },
             "effort_updates": false,
             "reasoning": {
+              "default": {
+                "type": "effort",
+                "value": "high"
+              },
               "effort": [
                 "low",
                 "medium",
@@ -1969,58 +1820,6 @@
           "release_date": "2026-04-21",
           "type": "chat"
         },
-        "gemini-2.5-computer-use-preview-10-2025": {
-          "api": {
-            "generate-content": {
-              "capabilities": {
-                "tools": {
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/google"
-              }
-            }
-          },
-          "capabilities": {
-            "effort_updates": false,
-            "reasoning": {
-              "supported": true
-            },
-            "system_updates": false,
-            "temperature": true,
-            "tools": {
-              "supported": true
-            },
-            "top_k": true,
-            "top_p": true
-          },
-          "family": "gemini-computer-use",
-          "id": "gemini-2.5-computer-use-preview-10-2025",
-          "knowledge": "2025-01",
-          "last_updated": "2025-10-07",
-          "limit": {
-            "context": 128000,
-            "output": 64000
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image/png",
-              "image/jpeg",
-              "image/webp",
-              "image/heic",
-              "image/heif"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "Gemini 2.5 Computer Use Preview 10-2025",
-          "open_weights": false,
-          "release_date": "2025-10-07",
-          "type": "chat"
-        },
         "gemini-2.5-flash": {
           "api": {
             "chat-completions": {
@@ -2076,6 +1875,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
               "implicit": {
@@ -2155,6 +1955,7 @@
           "name": "Gemini 2.5 Flash",
           "open_weights": false,
           "release_date": "2025-06-17",
+          "status": "deprecated",
           "type": "chat"
         },
         "gemini-2.5-flash-lite": {
@@ -2212,6 +2013,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
               "implicit": true
@@ -2245,7 +2047,7 @@
           "family": "gemini-flash-lite",
           "id": "gemini-2.5-flash-lite",
           "knowledge": "2025-01",
-          "last_updated": "2025-06-17",
+          "last_updated": "2025-07-22",
           "limit": {
             "context": 1048576,
             "output": 65536
@@ -2288,7 +2090,7 @@
           },
           "name": "Gemini 2.5 Flash-Lite",
           "open_weights": false,
-          "release_date": "2025-06-17",
+          "release_date": "2025-07-22",
           "type": "chat"
         },
         "gemini-2.5-pro": {
@@ -2346,6 +2148,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
               "implicit": {
@@ -2420,6 +2223,7 @@
           "name": "Gemini 2.5 Pro",
           "open_weights": false,
           "release_date": "2025-06-17",
+          "status": "deprecated",
           "type": "chat"
         },
         "gemini-3-flash-preview": {
@@ -2477,6 +2281,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
               "implicit": true
@@ -2612,6 +2417,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
               "implicit": true
@@ -2686,137 +2492,6 @@
           "name": "Gemini 3.1 Flash Lite",
           "open_weights": false,
           "release_date": "2026-05-07",
-          "type": "chat"
-        },
-        "gemini-3.1-flash-lite-preview": {
-          "api": {
-            "chat-completions": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai-compatible"
-              }
-            },
-            "generate-content": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/google"
-              }
-            },
-            "interactions": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/google"
-              }
-            }
-          },
-          "capabilities": {
-            "cache": {
-              "explicit": true,
-              "implicit": true
-            },
-            "effort_updates": false,
-            "reasoning": {
-              "effort": [
-                "minimal",
-                "low",
-                "medium",
-                "high"
-              ],
-              "supported": true
-            },
-            "service_tier": [
-              "flex",
-              "priority"
-            ],
-            "structured_output": true,
-            "system_updates": false,
-            "temperature": true,
-            "tools": {
-              "supported": true
-            },
-            "top_k": true,
-            "top_p": true
-          },
-          "family": "gemini-flash-lite",
-          "id": "gemini-3.1-flash-lite-preview",
-          "knowledge": "2025-01",
-          "last_updated": "2026-03-03",
-          "limit": {
-            "context": 1048576,
-            "output": 65536
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image/png",
-              "image/jpeg",
-              "image/webp",
-              "image/heic",
-              "image/heif",
-              "video/mp4",
-              "video/mpeg",
-              "video/mov",
-              "video/avi",
-              "video/x-flv",
-              "video/mpg",
-              "video/webm",
-              "video/wmv",
-              "video/3gpp",
-              "audio/wav",
-              "audio/mp3",
-              "audio/aiff",
-              "audio/aac",
-              "audio/ogg",
-              "audio/flac",
-              "audio/mpeg",
-              "audio/m4a",
-              "audio/l16",
-              "audio/opus",
-              "audio/alaw",
-              "audio/mulaw",
-              "audio/webm",
-              "application/pdf"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "Gemini 3.1 Flash Lite Preview",
-          "open_weights": false,
-          "release_date": "2026-03-03",
           "status": "deprecated",
           "type": "chat"
         },
@@ -2875,6 +2550,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
               "implicit": {
@@ -3011,6 +2687,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
               "implicit": true
@@ -3215,6 +2892,7 @@
           "name": "Gemini 3.5 Flash",
           "open_weights": false,
           "release_date": "2026-05-19",
+          "status": "deprecated",
           "type": "chat"
         },
         "gemini-3.5-flash-lite": {
@@ -3272,6 +2950,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
               "implicit": true
@@ -3407,6 +3086,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
               "implicit": {
@@ -3617,6 +3297,7 @@
           "name": "Gemini 3.7 Flash",
           "open_weights": false,
           "release_date": "2026-08-13",
+          "status": "deprecated",
           "type": "chat"
         },
         "gemini-3.8-flash": {
@@ -3674,6 +3355,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
               "implicit": {
@@ -3809,6 +3491,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 4096
@@ -3887,6 +3570,7 @@
           "name": "Gemini 4 Argon",
           "open_weights": false,
           "release_date": "2026-10-13",
+          "status": "deprecated",
           "type": "chat"
         },
         "gemini-4-carbon": {
@@ -3944,6 +3628,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 4096
@@ -4079,6 +3764,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 4096
@@ -4215,6 +3901,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 4096
@@ -4351,12 +4038,19 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
-              "implicit": true
+              "implicit": {
+                "min_tokens": 4096
+              }
             },
             "effort_updates": false,
             "reasoning": {
+              "default": {
+                "type": "effort",
+                "value": "medium"
+              },
               "effort": [
                 "low",
                 "medium",
@@ -4364,6 +4058,10 @@
               ],
               "supported": true
             },
+            "service_tier": [
+              "flex",
+              "priority"
+            ],
             "structured_output": true,
             "system_updates": false,
             "temperature": true,
@@ -4375,8 +4073,7 @@
           },
           "family": "gemini-flash",
           "id": "gemini-flash-latest",
-          "knowledge": "2026-03",
-          "last_updated": "2026-08-13",
+          "last_updated": "2026-09-02",
           "limit": {
             "context": 1048576,
             "output": 65536
@@ -4419,7 +4116,7 @@
           },
           "name": "Gemini Flash Latest",
           "open_weights": false,
-          "release_date": "2026-08-13",
+          "release_date": "2026-09-02",
           "type": "chat"
         },
         "gemini-flash-lite-latest": {
@@ -4477,12 +4174,17 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
               "implicit": true
             },
             "effort_updates": false,
             "reasoning": {
+              "default": {
+                "type": "effort",
+                "value": "minimal"
+              },
               "effort": [
                 "minimal",
                 "low",
@@ -4491,6 +4193,10 @@
               ],
               "supported": true
             },
+            "service_tier": [
+              "flex",
+              "priority"
+            ],
             "structured_output": true,
             "system_updates": false,
             "temperature": true,
@@ -4604,6 +4310,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
               "implicit": {
@@ -4623,6 +4330,10 @@
               ],
               "supported": true
             },
+            "service_tier": [
+              "flex",
+              "priority"
+            ],
             "structured_output": true,
             "system_updates": false,
             "temperature": true,
@@ -4736,6 +4447,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": true,
               "implicit": true
@@ -5100,189 +4812,6 @@
           "release_date": "2026-05-05",
           "type": "chat"
         },
-        "gpt-3.5-turbo": {
-          "api": {
-            "chat-completions": {
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            },
-            "responses": {
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            }
-          },
-          "capabilities": {
-            "cache": false,
-            "effort_updates": false,
-            "reasoning": {
-              "supported": false
-            },
-            "store": true,
-            "structured_output": false,
-            "system_updates": true,
-            "temperature": true,
-            "tools": {
-              "supported": false
-            }
-          },
-          "family": "gpt",
-          "id": "gpt-3.5-turbo",
-          "knowledge": "2021-09-01",
-          "last_updated": "2023-11-06",
-          "limit": {
-            "context": 16385,
-            "output": 4096
-          },
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "GPT-3.5-turbo",
-          "open_weights": false,
-          "release_date": "2023-03-01",
-          "status": "deprecated",
-          "type": "chat"
-        },
-        "gpt-4": {
-          "api": {
-            "chat-completions": {
-              "capabilities": {
-                "tools": {
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            },
-            "responses": {
-              "capabilities": {
-                "tools": {
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            }
-          },
-          "capabilities": {
-            "cache": false,
-            "effort_updates": false,
-            "reasoning": {
-              "supported": false
-            },
-            "store": true,
-            "structured_output": false,
-            "system_updates": true,
-            "temperature": true,
-            "tools": {
-              "supported": true
-            }
-          },
-          "family": "gpt",
-          "id": "gpt-4",
-          "knowledge": "2023-11",
-          "last_updated": "2024-04-09",
-          "limit": {
-            "context": 8192,
-            "output": 8192
-          },
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "GPT-4",
-          "open_weights": false,
-          "release_date": "2023-11-06",
-          "status": "deprecated",
-          "type": "chat"
-        },
-        "gpt-4-turbo": {
-          "api": {
-            "chat-completions": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            },
-            "responses": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            }
-          },
-          "capabilities": {
-            "cache": false,
-            "effort_updates": false,
-            "reasoning": {
-              "supported": false
-            },
-            "store": true,
-            "structured_output": false,
-            "system_updates": true,
-            "temperature": true,
-            "tools": {
-              "supported": true
-            }
-          },
-          "family": "gpt",
-          "id": "gpt-4-turbo",
-          "knowledge": "2023-12",
-          "last_updated": "2024-04-09",
-          "limit": {
-            "context": 128000,
-            "output": 4096
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image/jpeg",
-              "image/png",
-              "image/gif",
-              "image/webp"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "GPT-4 Turbo",
-          "open_weights": false,
-          "release_date": "2023-11-06",
-          "status": "deprecated",
-          "type": "chat"
-        },
         "gpt-4.1": {
           "api": {
             "chat-completions": {
@@ -5321,6 +4850,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024,
@@ -5369,6 +4899,7 @@
           "name": "GPT-4.1",
           "open_weights": false,
           "release_date": "2025-04-14",
+          "status": "deprecated",
           "type": "chat"
         },
         "gpt-4.1-mini": {
@@ -5409,6 +4940,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024
@@ -5454,90 +4986,6 @@
           "name": "GPT-4.1 mini",
           "open_weights": false,
           "release_date": "2025-04-14",
-          "type": "chat"
-        },
-        "gpt-4.1-nano": {
-          "api": {
-            "chat-completions": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            },
-            "responses": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            }
-          },
-          "capabilities": {
-            "cache": {
-              "implicit": {
-                "min_tokens": 1024
-              }
-            },
-            "effort_updates": false,
-            "prompt_cache_key": true,
-            "reasoning": {
-              "supported": false
-            },
-            "service_tier": [
-              "priority"
-            ],
-            "store": true,
-            "structured_output": true,
-            "system_updates": true,
-            "temperature": true,
-            "tools": {
-              "supported": true
-            }
-          },
-          "family": "gpt-nano",
-          "id": "gpt-4.1-nano",
-          "knowledge": "2024-04",
-          "last_updated": "2025-04-14",
-          "limit": {
-            "context": 1047576,
-            "output": 32768
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image/jpeg",
-              "image/png",
-              "image/gif",
-              "image/webp"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "GPT-4.1 nano",
-          "open_weights": false,
-          "release_date": "2025-04-14",
           "status": "deprecated",
           "type": "chat"
         },
@@ -5579,6 +5027,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024
@@ -5624,71 +5073,6 @@
           "name": "GPT-4o",
           "open_weights": false,
           "release_date": "2024-05-13",
-          "type": "chat"
-        },
-        "gpt-4o-2024-05-13": {
-          "api": {
-            "chat-completions": {
-              "capabilities": {
-                "tools": {
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            },
-            "responses": {
-              "capabilities": {
-                "tools": {
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            }
-          },
-          "capabilities": {
-            "cache": false,
-            "effort_updates": false,
-            "reasoning": {
-              "supported": false
-            },
-            "service_tier": [
-              "priority"
-            ],
-            "store": true,
-            "structured_output": true,
-            "system_updates": true,
-            "temperature": true,
-            "tools": {
-              "supported": true
-            }
-          },
-          "family": "gpt",
-          "id": "gpt-4o-2024-05-13",
-          "knowledge": "2023-09",
-          "last_updated": "2024-05-13",
-          "limit": {
-            "context": 128000,
-            "output": 4096
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image/jpeg",
-              "image/png",
-              "image/gif",
-              "image/webp"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "GPT-4o (2024-05-13)",
-          "open_weights": false,
-          "release_date": "2024-05-13",
           "status": "deprecated",
           "type": "chat"
         },
@@ -5730,6 +5114,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024
@@ -5771,6 +5156,7 @@
           "name": "GPT-4o (2024-08-06)",
           "open_weights": false,
           "release_date": "2024-08-06",
+          "status": "deprecated",
           "type": "chat"
         },
         "gpt-4o-2024-11-20": {
@@ -5811,6 +5197,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024
@@ -5852,6 +5239,7 @@
           "name": "GPT-4o (2024-11-20)",
           "open_weights": false,
           "release_date": "2024-11-20",
+          "status": "deprecated",
           "type": "chat"
         },
         "gpt-4o-mini": {
@@ -5892,6 +5280,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024
@@ -5937,6 +5326,7 @@
           "name": "GPT-4o mini",
           "open_weights": false,
           "release_date": "2024-07-18",
+          "status": "deprecated",
           "type": "chat"
         },
         "gpt-5": {
@@ -5987,6 +5377,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024,
@@ -6044,6 +5435,7 @@
           "name": "GPT-5",
           "open_weights": false,
           "release_date": "2025-08-07",
+          "status": "deprecated",
           "type": "chat"
         },
         "gpt-5-mini": {
@@ -6094,6 +5486,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024
@@ -6146,6 +5539,7 @@
           "name": "GPT-5 Mini",
           "open_weights": false,
           "release_date": "2025-08-07",
+          "status": "deprecated",
           "type": "chat"
         },
         "gpt-5-nano": {
@@ -6196,6 +5590,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024
@@ -6247,6 +5642,7 @@
           "name": "GPT-5 Nano",
           "open_weights": false,
           "release_date": "2025-08-07",
+          "status": "deprecated",
           "type": "chat"
         },
         "gpt-5-pro": {
@@ -6275,6 +5671,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": false,
             "effort_updates": false,
             "reasoning": {
@@ -6315,6 +5712,7 @@
           "name": "GPT-5 Pro",
           "open_weights": false,
           "release_date": "2025-10-06",
+          "status": "deprecated",
           "type": "chat"
         },
         "gpt-5-search-api": {
@@ -6407,6 +5805,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024,
@@ -6462,6 +5861,7 @@
           "name": "GPT-5.1",
           "open_weights": false,
           "release_date": "2025-11-13",
+          "status": "deprecated",
           "type": "chat"
         },
         "gpt-5.2": {
@@ -6512,6 +5912,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024,
@@ -6719,66 +6120,7 @@
           "name": "GPT-5.3 Codex",
           "open_weights": false,
           "release_date": "2026-02-05",
-          "type": "chat"
-        },
-        "gpt-5.3-codex-spark": {
-          "api": {
-            "responses": {
-              "capabilities": {
-                "tools": {
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            }
-          },
-          "capabilities": {
-            "effort_updates": false,
-            "reasoning": {
-              "effort": [
-                "none",
-                "low",
-                "medium",
-                "high",
-                "xhigh"
-              ],
-              "supported": true
-            },
-            "store": true,
-            "structured_output": true,
-            "system_updates": true,
-            "temperature": false,
-            "tools": {
-              "supported": true
-            }
-          },
-          "family": "gpt-codex-spark",
-          "id": "gpt-5.3-codex-spark",
-          "knowledge": "2025-08-31",
-          "last_updated": "2026-02-05",
-          "limit": {
-            "context": 128000,
-            "input": 100000,
-            "output": 32000
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image/jpeg",
-              "image/png",
-              "image/gif",
-              "image/webp",
-              "application/pdf"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "GPT-5.3 Codex Spark",
-          "open_weights": false,
-          "release_date": "2026-02-05",
+          "status": "deprecated",
           "type": "chat"
         },
         "gpt-5.4": {
@@ -6830,6 +6172,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024,
@@ -6938,6 +6281,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024
@@ -7041,6 +6385,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024
@@ -7093,6 +6438,7 @@
           "name": "GPT-5.4 nano",
           "open_weights": false,
           "release_date": "2026-03-17",
+          "status": "deprecated",
           "type": "chat"
         },
         "gpt-5.4-pro": {
@@ -7218,6 +6564,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024,
@@ -7306,6 +6653,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": false,
             "effort_updates": false,
             "reasoning": {
@@ -7408,6 +6756,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -7622,6 +6971,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -7743,6 +7093,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -7864,6 +7215,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -7984,6 +7336,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -8049,6 +7402,102 @@
           "name": "GPT-6 Astra",
           "open_weights": false,
           "release_date": "2026-09-04",
+          "type": "chat"
+        },
+        "gpt-6-astra-healthcare": {
+          "api": {
+            "responses": {
+              "capabilities": {
+                "tools": {
+                  "choice": [
+                    "auto",
+                    "none",
+                    "required",
+                    "tool"
+                  ],
+                  "freeform": [
+                    "text",
+                    "lark",
+                    "regex"
+                  ],
+                  "search": true,
+                  "strict": true,
+                  "updates": [
+                    "add",
+                    "remove",
+                    "replace"
+                  ]
+                }
+              },
+              "sdk": {
+                "aisdk": "@ai-sdk/openai"
+              }
+            }
+          },
+          "capabilities": {
+            "cache": {
+              "explicit": {
+                "max_breakpoints": 4,
+                "min_tokens": 1024,
+                "ttl": [
+                  "30m",
+                  "12h"
+                ]
+              },
+              "implicit": {
+                "min_tokens": 1024
+              }
+            },
+            "effort_updates": true,
+            "prompt_cache_key": true,
+            "reasoning": {
+              "effort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "supported": true
+            },
+            "service_tier": [
+              "priority"
+            ],
+            "store": true,
+            "structured_output": true,
+            "system_updates": true,
+            "temperature": false,
+            "tools": {
+              "supported": true
+            },
+            "top_k": false,
+            "top_p": false
+          },
+          "family": "gpt-astra",
+          "id": "gpt-6-astra-healthcare",
+          "knowledge": "2026-04-30",
+          "last_updated": "2026-11-24",
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image/jpeg",
+              "image/png",
+              "image/gif",
+              "image/webp",
+              "application/pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "name": "GPT-6 Astra Healthcare",
+          "open_weights": false,
+          "release_date": "2026-11-24",
           "type": "chat"
         },
         "gpt-6-cyber": {
@@ -8212,6 +7661,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -8333,6 +7783,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -8453,6 +7904,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -8520,6 +7972,102 @@
           "release_date": "2026-09-29",
           "type": "chat"
         },
+        "gpt-6.1-sol-healthcare": {
+          "api": {
+            "responses": {
+              "capabilities": {
+                "tools": {
+                  "choice": [
+                    "auto",
+                    "none",
+                    "required",
+                    "tool"
+                  ],
+                  "freeform": [
+                    "text",
+                    "lark",
+                    "regex"
+                  ],
+                  "search": true,
+                  "strict": true,
+                  "updates": [
+                    "add",
+                    "remove",
+                    "replace"
+                  ]
+                }
+              },
+              "sdk": {
+                "aisdk": "@ai-sdk/openai"
+              }
+            }
+          },
+          "capabilities": {
+            "cache": {
+              "explicit": {
+                "max_breakpoints": 4,
+                "min_tokens": 1024,
+                "ttl": [
+                  "30m",
+                  "12h"
+                ]
+              },
+              "implicit": {
+                "min_tokens": 1024
+              }
+            },
+            "effort_updates": true,
+            "prompt_cache_key": true,
+            "reasoning": {
+              "effort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "supported": true
+            },
+            "service_tier": [
+              "priority"
+            ],
+            "store": true,
+            "structured_output": true,
+            "system_updates": true,
+            "temperature": false,
+            "tools": {
+              "supported": true
+            },
+            "top_k": false,
+            "top_p": false
+          },
+          "family": "gpt-sol",
+          "id": "gpt-6.1-sol-healthcare",
+          "knowledge": "2026-04-30",
+          "last_updated": "2026-11-24",
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image/jpeg",
+              "image/png",
+              "image/gif",
+              "image/webp",
+              "application/pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "name": "GPT-6.1 Sol Healthcare",
+          "open_weights": false,
+          "release_date": "2026-11-24",
+          "type": "chat"
+        },
         "gpt-6.1-terra": {
           "api": {
             "chat-completions": {
@@ -8574,6 +8122,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -8694,6 +8243,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -8760,6 +8310,102 @@
           "release_date": "2026-11-17",
           "type": "chat"
         },
+        "gpt-6.2-astra-healthcare": {
+          "api": {
+            "responses": {
+              "capabilities": {
+                "tools": {
+                  "choice": [
+                    "auto",
+                    "none",
+                    "required",
+                    "tool"
+                  ],
+                  "freeform": [
+                    "text",
+                    "lark",
+                    "regex"
+                  ],
+                  "search": true,
+                  "strict": true,
+                  "updates": [
+                    "add",
+                    "remove",
+                    "replace"
+                  ]
+                }
+              },
+              "sdk": {
+                "aisdk": "@ai-sdk/openai"
+              }
+            }
+          },
+          "capabilities": {
+            "cache": {
+              "explicit": {
+                "max_breakpoints": 4,
+                "min_tokens": 1024,
+                "ttl": [
+                  "30m",
+                  "12h"
+                ]
+              },
+              "implicit": {
+                "min_tokens": 1024
+              }
+            },
+            "effort_updates": true,
+            "prompt_cache_key": true,
+            "reasoning": {
+              "effort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "supported": true
+            },
+            "service_tier": [
+              "priority"
+            ],
+            "store": true,
+            "structured_output": true,
+            "system_updates": true,
+            "temperature": false,
+            "tools": {
+              "supported": true
+            },
+            "top_k": false,
+            "top_p": false
+          },
+          "family": "gpt-astra",
+          "id": "gpt-6.2-astra-healthcare",
+          "knowledge": "2026-05-18",
+          "last_updated": "2026-11-24",
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image/jpeg",
+              "image/png",
+              "image/gif",
+              "image/webp",
+              "application/pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "name": "GPT-6.2 Astra Healthcare",
+          "open_weights": false,
+          "release_date": "2026-11-24",
+          "type": "chat"
+        },
         "gpt-6.2-sol": {
           "api": {
             "chat-completions": {
@@ -8813,6 +8459,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "explicit": {
                 "max_breakpoints": 4,
@@ -8877,6 +8524,102 @@
           "name": "GPT-6.2 Sol",
           "open_weights": false,
           "release_date": "2026-11-17",
+          "type": "chat"
+        },
+        "gpt-6.2-sol-healthcare": {
+          "api": {
+            "responses": {
+              "capabilities": {
+                "tools": {
+                  "choice": [
+                    "auto",
+                    "none",
+                    "required",
+                    "tool"
+                  ],
+                  "freeform": [
+                    "text",
+                    "lark",
+                    "regex"
+                  ],
+                  "search": true,
+                  "strict": true,
+                  "updates": [
+                    "add",
+                    "remove",
+                    "replace"
+                  ]
+                }
+              },
+              "sdk": {
+                "aisdk": "@ai-sdk/openai"
+              }
+            }
+          },
+          "capabilities": {
+            "cache": {
+              "explicit": {
+                "max_breakpoints": 4,
+                "min_tokens": 1024,
+                "ttl": [
+                  "30m",
+                  "12h"
+                ]
+              },
+              "implicit": {
+                "min_tokens": 1024
+              }
+            },
+            "effort_updates": true,
+            "prompt_cache_key": true,
+            "reasoning": {
+              "effort": [
+                "low",
+                "medium",
+                "high",
+                "xhigh",
+                "max"
+              ],
+              "supported": true
+            },
+            "service_tier": [
+              "priority"
+            ],
+            "store": true,
+            "structured_output": true,
+            "system_updates": true,
+            "temperature": false,
+            "tools": {
+              "supported": true
+            },
+            "top_k": false,
+            "top_p": false
+          },
+          "family": "gpt-sol",
+          "id": "gpt-6.2-sol-healthcare",
+          "knowledge": "2026-06-01",
+          "last_updated": "2026-11-24",
+          "limit": {
+            "context": 1050000,
+            "input": 922000,
+            "output": 128000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image/jpeg",
+              "image/png",
+              "image/gif",
+              "image/webp",
+              "application/pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          },
+          "name": "GPT-6.2 Sol Healthcare",
+          "open_weights": false,
+          "release_date": "2026-11-24",
           "type": "chat"
         },
         "gpt-audio": {
@@ -9145,6 +8888,7 @@
           "name": "Daybreak Blue",
           "open_weights": false,
           "release_date": "2026-08-07",
+          "status": "deprecated",
           "type": "chat"
         },
         "gpt-daybreak-red-latest": {
@@ -9238,158 +8982,6 @@
           "name": "Daybreak Red",
           "open_weights": false,
           "release_date": "2026-08-07",
-          "type": "chat"
-        },
-        "o1": {
-          "api": {
-            "chat-completions": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            },
-            "responses": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            }
-          },
-          "capabilities": {
-            "cache": {
-              "implicit": {
-                "min_tokens": 1024
-              }
-            },
-            "effort_updates": false,
-            "prompt_cache_key": true,
-            "reasoning": {
-              "effort": [
-                "low",
-                "medium",
-                "high"
-              ],
-              "supported": true
-            },
-            "store": true,
-            "structured_output": true,
-            "system_updates": true,
-            "temperature": false,
-            "tools": {
-              "supported": true
-            }
-          },
-          "family": "o",
-          "id": "o1",
-          "knowledge": "2023-09",
-          "last_updated": "2024-12-05",
-          "limit": {
-            "context": 200000,
-            "output": 100000
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image/jpeg",
-              "image/png",
-              "image/gif",
-              "image/webp",
-              "application/pdf"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "o1",
-          "open_weights": false,
-          "release_date": "2024-12-05",
-          "status": "deprecated",
-          "type": "chat"
-        },
-        "o1-pro": {
-          "api": {
-            "responses": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            }
-          },
-          "capabilities": {
-            "cache": false,
-            "effort_updates": false,
-            "reasoning": {
-              "effort": [
-                "low",
-                "medium",
-                "high"
-              ],
-              "supported": true
-            },
-            "store": true,
-            "structured_output": true,
-            "system_updates": true,
-            "temperature": false,
-            "tools": {
-              "supported": true
-            }
-          },
-          "family": "o-pro",
-          "id": "o1-pro",
-          "knowledge": "2023-09",
-          "last_updated": "2025-03-19",
-          "limit": {
-            "context": 200000,
-            "output": 100000
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image/jpeg",
-              "image/png",
-              "image/gif",
-              "image/webp"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "o1-pro",
-          "open_weights": false,
-          "release_date": "2025-03-19",
           "status": "deprecated",
           "type": "chat"
         },
@@ -9431,6 +9023,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": {
               "implicit": {
                 "min_tokens": 1024
@@ -9482,88 +9075,6 @@
           "name": "o3",
           "open_weights": false,
           "release_date": "2025-04-16",
-          "type": "chat"
-        },
-        "o3-mini": {
-          "api": {
-            "chat-completions": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            },
-            "responses": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            }
-          },
-          "capabilities": {
-            "cache": {
-              "implicit": {
-                "min_tokens": 1024
-              }
-            },
-            "effort_updates": false,
-            "prompt_cache_key": true,
-            "reasoning": {
-              "effort": [
-                "low",
-                "medium",
-                "high"
-              ],
-              "supported": true
-            },
-            "store": true,
-            "structured_output": true,
-            "system_updates": true,
-            "temperature": false,
-            "tools": {
-              "supported": true
-            }
-          },
-          "family": "o-mini",
-          "id": "o3-mini",
-          "knowledge": "2024-05",
-          "last_updated": "2025-01-29",
-          "limit": {
-            "context": 200000,
-            "output": 100000
-          },
-          "modalities": {
-            "input": [
-              "text"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "o3-mini",
-          "open_weights": false,
-          "release_date": "2024-12-20",
           "status": "deprecated",
           "type": "chat"
         },
@@ -9588,6 +9099,7 @@
             }
           },
           "capabilities": {
+            "batch": true,
             "cache": false,
             "effort_updates": false,
             "reasoning": {
@@ -9629,96 +9141,6 @@
           "name": "o3-pro",
           "open_weights": false,
           "release_date": "2025-06-10",
-          "type": "chat"
-        },
-        "o4-mini": {
-          "api": {
-            "chat-completions": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            },
-            "responses": {
-              "capabilities": {
-                "tools": {
-                  "choice": [
-                    "auto",
-                    "none",
-                    "required",
-                    "tool"
-                  ],
-                  "strict": true,
-                  "updates": []
-                }
-              },
-              "sdk": {
-                "aisdk": "@ai-sdk/openai"
-              }
-            }
-          },
-          "capabilities": {
-            "cache": {
-              "implicit": {
-                "min_tokens": 1024
-              }
-            },
-            "effort_updates": false,
-            "prompt_cache_key": true,
-            "reasoning": {
-              "effort": [
-                "low",
-                "medium",
-                "high"
-              ],
-              "supported": true
-            },
-            "service_tier": [
-              "flex",
-              "priority"
-            ],
-            "store": true,
-            "structured_output": true,
-            "system_updates": true,
-            "temperature": false,
-            "tools": {
-              "supported": true
-            }
-          },
-          "family": "o-mini",
-          "id": "o4-mini",
-          "knowledge": "2024-05",
-          "last_updated": "2025-04-16",
-          "limit": {
-            "context": 200000,
-            "output": 100000
-          },
-          "modalities": {
-            "input": [
-              "text",
-              "image/jpeg",
-              "image/png",
-              "image/gif",
-              "image/webp"
-            ],
-            "output": [
-              "text"
-            ]
-          },
-          "name": "o4-mini",
-          "open_weights": false,
-          "release_date": "2025-04-16",
           "status": "deprecated",
           "type": "chat"
         },
