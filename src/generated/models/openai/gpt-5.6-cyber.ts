@@ -21,6 +21,7 @@ export const model = {
     responses: {
       capabilities: {
         tools: {
+          async: false,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           search: true,

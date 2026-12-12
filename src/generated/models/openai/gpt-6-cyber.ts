@@ -20,6 +20,7 @@ export const model = {
     responses: {
       capabilities: {
         tools: {
+          async: true,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           search: true,

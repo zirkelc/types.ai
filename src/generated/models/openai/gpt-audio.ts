@@ -19,7 +19,7 @@ import type { Model as ModelShape } from '../../../core/types';
 export const model = {
   api: {
     'chat-completions': {
-      capabilities: { tools: { updates: [] } },
+      capabilities: { tools: { async: false, updates: [] } },
       sdk: { aisdk: '@ai-sdk/openai' },
     },
   },

@@ -7,6 +7,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @name Daybreak Blue
  * @provider OpenAI
  * @family gpt-sol
+ * @status deprecated
  * @released 2026-08-07
  * @updated 2026-08-07
  * @knowledge 2026-02-16
@@ -15,12 +16,14 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
  * @reasoning effort `none`, `low`, `medium`, `high`, `xhigh`, `max`
+ * @deprecated The model is deprecated (models.dev).
  */
 export const model = {
   api: {
     responses: {
       capabilities: {
         tools: {
+          async: false,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           search: true,
@@ -60,6 +63,7 @@ export const model = {
   name: 'Daybreak Blue',
   open_weights: false,
   release_date: '2026-08-07',
+  status: 'deprecated',
   type: 'chat',
 } as const satisfies ModelShape;
 

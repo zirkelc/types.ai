@@ -21,6 +21,7 @@ export const model = {
     'chat-completions': {
       capabilities: {
         tools: {
+          async: false,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           strict: true,
@@ -33,6 +34,7 @@ export const model = {
       capabilities: {
         effort_updates: true,
         tools: {
+          async: false,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           search: true,
@@ -44,6 +46,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: {
       explicit: { max_breakpoints: 4, min_tokens: 1024, ttl: ['30m', '12h'] },
       implicit: { min_tokens: 1024 },

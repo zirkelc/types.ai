@@ -18,7 +18,7 @@ import type { Model as ModelShape } from '../../../core/types';
 export const model = {
   api: {
     'chat-completions': {
-      capabilities: { tools: { choice: ['auto', 'none'], updates: [] } },
+      capabilities: { tools: { async: false, choice: ['auto', 'none'], updates: [] } },
       sdk: { aisdk: '@ai-sdk/openai-compatible' },
     },
     messages: {
@@ -26,6 +26,7 @@ export const model = {
         effort_updates: true,
         system_updates: true,
         tools: {
+          async: true,
           choice: ['auto', 'none'],
           search: true,
           strict: true,
@@ -36,6 +37,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: {
       explicit: {
         max_breakpoints: 4,

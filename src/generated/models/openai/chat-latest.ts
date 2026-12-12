@@ -21,6 +21,7 @@ export const model = {
     'chat-completions': {
       capabilities: {
         tools: {
+          async: false,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           strict: true,
@@ -32,6 +33,7 @@ export const model = {
     responses: {
       capabilities: {
         tools: {
+          async: false,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           strict: true,

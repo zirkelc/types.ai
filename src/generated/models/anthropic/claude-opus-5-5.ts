@@ -13,12 +13,12 @@ import type { Model as ModelShape } from '../../../core/types';
  * @context 1,000,000 tokens
  * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
- * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max`
+ * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max` (default effort `medium`)
  */
 export const model = {
   api: {
     'chat-completions': {
-      capabilities: { tools: { choice: ['auto', 'none'], updates: [] } },
+      capabilities: { tools: { async: false, choice: ['auto', 'none'], updates: [] } },
       sdk: { aisdk: '@ai-sdk/openai-compatible' },
     },
     messages: {
@@ -26,6 +26,7 @@ export const model = {
         effort_updates: true,
         system_updates: true,
         tools: {
+          async: true,
           choice: ['auto', 'none'],
           search: true,
           strict: true,
@@ -36,6 +37,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: {
       explicit: {
         max_breakpoints: 4,
@@ -45,7 +47,11 @@ export const model = {
       },
     },
     effort_updates: false,
-    reasoning: { effort: ['low', 'medium', 'high', 'xhigh', 'max'], supported: true },
+    reasoning: {
+      default: { type: 'effort', value: 'medium' },
+      effort: ['low', 'medium', 'high', 'xhigh', 'max'],
+      supported: true,
+    },
     service_tier: ['fast'],
     structured_output: true,
     system_updates: false,
