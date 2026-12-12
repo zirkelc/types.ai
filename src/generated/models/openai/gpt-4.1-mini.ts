@@ -7,29 +7,42 @@ import type { Model as ModelShape } from '../../../core/types';
  * @name GPT-4.1 mini
  * @provider OpenAI
  * @family gpt-mini
+ * @status deprecated
  * @released 2025-04-14
  * @updated 2025-04-14
- * @knowledge 2024-04
+ * @knowledge 2024-06
  * @context 1,047,576 tokens
  * @maxOutput 32,768 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
+ * @deprecated The model is deprecated (models.dev).
  */
 export const model = {
   api: {
     'chat-completions': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/openai' },
     },
     responses: {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/openai' },
     },
   },
   capabilities: {
+    batch: true,
     cache: { implicit: { min_tokens: 1024 } },
     effort_updates: false,
     prompt_cache_key: true,
@@ -43,7 +56,7 @@ export const model = {
   },
   family: 'gpt-mini',
   id: 'gpt-4.1-mini',
-  knowledge: '2024-04',
+  knowledge: '2024-06',
   last_updated: '2025-04-14',
   limit: { context: 1047576, output: 32768 },
   modalities: {
@@ -53,6 +66,7 @@ export const model = {
   name: 'GPT-4.1 mini',
   open_weights: false,
   release_date: '2025-04-14',
+  status: 'deprecated',
   type: 'chat',
 } as const satisfies ModelShape;
 

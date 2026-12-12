@@ -61,7 +61,7 @@ export type Check_responses_reasoningEffort_exists = Assert<
 
 export type Check_responses_reasoningEffort_values = Assert<
   Extends<
-    'minimal' | 'low' | 'medium' | 'high' | 'none' | 'xhigh' | 'max',
+    'none' | 'low' | 'medium' | 'high' | 'xhigh' | 'max',
     NonNullable<Sdk.OpenAILanguageModelResponsesOptions['reasoningEffort']>
   >
 >;
@@ -141,7 +141,7 @@ export type Check_chat_reasoningEffort_exists = Assert<
 
 export type Check_chat_reasoningEffort_values = Assert<
   Extends<
-    'minimal' | 'low' | 'medium' | 'high' | 'none' | 'xhigh' | 'max',
+    'none' | 'low' | 'medium' | 'high' | 'xhigh' | 'max',
     NonNullable<Sdk.OpenAILanguageModelChatOptions['reasoningEffort']>
   >
 >;

@@ -17,7 +17,10 @@ import type { Model as ModelShape } from '../../../core/types';
  */
 export const model = {
   api: {
-    interactions: { capabilities: { tools: { updates: [] } }, sdk: { aisdk: '@ai-sdk/google' } },
+    interactions: {
+      capabilities: { tools: { async: false, updates: [] } },
+      sdk: { aisdk: '@ai-sdk/google' },
+    },
   },
   capabilities: {
     cache: { implicit: true },
