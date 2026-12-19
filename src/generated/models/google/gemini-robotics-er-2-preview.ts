@@ -7,6 +7,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @name Gemini Robotics-ER 2 Preview
  * @provider Google
  * @family gemini-robotics-er
+ * @status beta
  * @released 2026-07-30
  * @updated 2026-07-30
  * @context 131,072 tokens
@@ -18,24 +19,40 @@ export const model = {
   api: {
     'chat-completions': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/openai-compatible' },
     },
     'generate-content': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
     interactions: {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
   },
   capabilities: {
+    batch: true,
     cache: { explicit: true, implicit: true },
     effort_updates: false,
     reasoning: {
@@ -90,6 +107,7 @@ export const model = {
   name: 'Gemini Robotics-ER 2 Preview',
   open_weights: false,
   release_date: '2026-07-30',
+  status: 'beta',
   type: 'chat',
 } as const satisfies ModelShape;
 
