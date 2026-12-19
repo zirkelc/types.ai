@@ -7,6 +7,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @name Gemini 3.1 Pro Preview Custom Tools
  * @provider Google
  * @family gemini-pro
+ * @status beta
  * @released 2026-02-19
  * @updated 2026-02-19
  * @knowledge 2025-01
@@ -19,24 +20,40 @@ export const model = {
   api: {
     'chat-completions': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/openai-compatible' },
     },
     'generate-content': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
     interactions: {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
   },
   capabilities: {
+    batch: true,
     cache: { explicit: true, implicit: true },
     effort_updates: false,
     reasoning: { effort: ['low', 'medium', 'high'], supported: true },
@@ -90,6 +107,7 @@ export const model = {
   name: 'Gemini 3.1 Pro Preview Custom Tools',
   open_weights: false,
   release_date: '2026-02-19',
+  status: 'beta',
   type: 'chat',
 } as const satisfies ModelShape;
 

@@ -16,8 +16,6 @@ import { model as claude_opus_4_7 } from './anthropic/claude-opus-4-7';
 import { model as claude_opus_4_8 } from './anthropic/claude-opus-4-8';
 import { model as claude_opus_5 } from './anthropic/claude-opus-5';
 import { model as claude_opus_5_5 } from './anthropic/claude-opus-5-5';
-import { model as claude_sonnet_4_5 } from './anthropic/claude-sonnet-4-5';
-import { model as claude_sonnet_4_5_20250929 } from './anthropic/claude-sonnet-4-5-20250929';
 import { model as claude_sonnet_4_6 } from './anthropic/claude-sonnet-4-6';
 import { model as claude_sonnet_5 } from './anthropic/claude-sonnet-5';
 import { model as claude_sonnet_5_5 } from './anthropic/claude-sonnet-5-5';
@@ -46,8 +44,6 @@ export const models = {
   'claude-opus-4-8': claude_opus_4_8,
   'claude-opus-5': claude_opus_5,
   'claude-opus-5-5': claude_opus_5_5,
-  'claude-sonnet-4-5': claude_sonnet_4_5,
-  'claude-sonnet-4-5-20250929': claude_sonnet_4_5_20250929,
   'claude-sonnet-4-6': claude_sonnet_4_6,
   'claude-sonnet-5': claude_sonnet_5,
   'claude-sonnet-5-5': claude_sonnet_5_5,
