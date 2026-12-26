@@ -18,13 +18,16 @@ import type { Model as ModelShape } from '../../../core/types';
 export const model = {
   api: {
     'chat-completions': {
-      capabilities: { tools: { choice: ['auto', 'none', 'required', 'tool'], updates: [] } },
+      capabilities: {
+        tools: { async: false, choice: ['auto', 'none', 'required', 'tool'], updates: [] },
+      },
       sdk: { aisdk: '@ai-sdk/openai-compatible' },
     },
     messages: {
       capabilities: {
         system_updates: true,
         tools: {
+          async: true,
           choice: ['auto', 'none', 'required', 'tool'],
           search: true,
           strict: true,
@@ -35,6 +38,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: {
       explicit: {
         max_breakpoints: 4,

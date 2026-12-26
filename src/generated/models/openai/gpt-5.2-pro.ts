@@ -20,7 +20,9 @@ export const model = {
   api: {
     responses: {
       capabilities: {
+        system_updates: true,
         tools: {
+          async: false,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           strict: true,

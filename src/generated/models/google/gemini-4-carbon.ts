@@ -11,7 +11,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @updated 2026-11-10
  * @knowledge 2026-03
  * @context 1,048,576 tokens
- * @maxOutput 32,768 tokens
+ * @maxOutput 65,536 tokens
  * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
  * @reasoning effort `low`, `medium`, `high` (default effort `medium`)
  */
@@ -19,24 +19,42 @@ export const model = {
   api: {
     'chat-completions': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/openai-compatible' },
     },
     'generate-content': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
     interactions: {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        system_updates: true,
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          search: true,
+          strict: true,
+          updates: ['add', 'remove', 'replace'],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
   },
   capabilities: {
+    batch: true,
     cache: { implicit: { min_tokens: 4096 } },
     effort_updates: false,
     reasoning: {
@@ -56,7 +74,7 @@ export const model = {
   id: 'gemini-4-carbon',
   knowledge: '2026-03',
   last_updated: '2026-11-10',
-  limit: { context: 1048576, output: 32768 },
+  limit: { context: 1048576, output: 65536 },
   modalities: {
     input: [
       'text',

@@ -7,6 +7,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @name GPT-5.1
  * @provider OpenAI
  * @family gpt
+ * @status deprecated
  * @released 2025-11-13
  * @updated 2025-11-13
  * @knowledge 2024-09-30
@@ -15,12 +16,15 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp -> text
  * @reasoning effort `none`, `low`, `medium`, `high`
+ * @deprecated The model is deprecated (models.dev).
  */
 export const model = {
   api: {
     'chat-completions': {
       capabilities: {
+        system_updates: true,
         tools: {
+          async: false,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           strict: true,
@@ -31,7 +35,9 @@ export const model = {
     },
     responses: {
       capabilities: {
+        system_updates: true,
         tools: {
+          async: false,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           strict: true,
@@ -42,6 +48,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: { implicit: { min_tokens: 1024, ttl: ['24h'] } },
     effort_updates: false,
     prompt_cache_key: true,
@@ -65,6 +72,7 @@ export const model = {
   name: 'GPT-5.1',
   open_weights: false,
   release_date: '2025-11-13',
+  status: 'deprecated',
   type: 'chat',
 } as const satisfies ModelShape;
 
