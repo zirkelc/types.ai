@@ -4,66 +4,73 @@
 import type { Model as ModelShape } from '../../../core/types';
 
 /**
- * @name Claude Sonnet 4.5
+ * @name Claude Sonnet 5.6
  * @provider Anthropic
  * @family claude-sonnet
- * @status deprecated
- * @released 2025-09-29
- * @updated 2025-09-29
- * @knowledge 2025-07-31
- * @context 200,000 tokens
- * @maxOutput 64,000 tokens
+ * @released 2026-12-21
+ * @updated 2026-12-21
+ * @knowledge 2026-10
+ * @context 1,000,000 tokens
+ * @maxOutput 128,000 tokens
  * @modalities text, image/jpeg, image/png, image/gif, image/webp, application/pdf -> text
- * @reasoning budget 1,024+ tokens
- * @deprecated The model is deprecated (models.dev).
+ * @reasoning effort `low`, `medium`, `high`, `xhigh`, `max` (default effort `medium`)
  */
 export const model = {
   api: {
     'chat-completions': {
-      capabilities: { tools: { choice: ['auto', 'none', 'required', 'tool'], updates: [] } },
+      capabilities: { tools: { async: false, choice: ['auto', 'none'], updates: [] } },
       sdk: { aisdk: '@ai-sdk/openai-compatible' },
     },
     messages: {
       capabilities: {
+        effort_updates: true,
+        system_updates: true,
         tools: {
-          choice: ['auto', 'none', 'required', 'tool'],
+          async: true,
+          choice: ['auto', 'none'],
           search: true,
           strict: true,
-          updates: [],
+          updates: ['add', 'remove', 'replace'],
         },
       },
       sdk: { aisdk: '@ai-sdk/anthropic' },
     },
   },
   capabilities: {
+    batch: true,
     cache: {
       explicit: {
         max_breakpoints: 4,
-        min_tokens: 1024,
+        min_tokens: 512,
         targets: ['tools', 'system', 'messages'],
         ttl: ['5m', '1h'],
       },
     },
     effort_updates: false,
-    reasoning: { budget: { min: 1024 }, supported: true },
+    reasoning: {
+      default: { type: 'effort', value: 'medium' },
+      effort: ['low', 'medium', 'high', 'xhigh', 'max'],
+      supported: true,
+    },
     structured_output: true,
     system_updates: false,
-    temperature: true,
+    temperature: false,
     tools: { supported: true },
+    top_k: false,
+    top_p: false,
   },
   family: 'claude-sonnet',
-  id: 'claude-sonnet-4-5-20250929',
-  knowledge: '2025-07-31',
-  last_updated: '2025-09-29',
-  limit: { context: 200000, output: 64000 },
+  id: 'claude-sonnet-5-6',
+  knowledge: '2026-10',
+  last_updated: '2026-12-21',
+  limit: { context: 1000000, output: 128000 },
   modalities: {
     input: ['text', 'image/jpeg', 'image/png', 'image/gif', 'image/webp', 'application/pdf'],
     output: ['text'],
   },
-  name: 'Claude Sonnet 4.5',
+  name: 'Claude Sonnet 5.6',
   open_weights: false,
-  release_date: '2025-09-29',
-  status: 'deprecated',
+  release_date: '2026-12-21',
   type: 'chat',
 } as const satisfies ModelShape;
 

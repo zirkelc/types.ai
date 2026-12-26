@@ -14,7 +14,12 @@ import type { Model as ModelShape } from '../../../core/types';
  * @modalities text -> text
  */
 export const model = {
-  api: { 'chat-completions': { sdk: { aisdk: '@ai-sdk/openai' } } },
+  api: {
+    'chat-completions': {
+      capabilities: { system_updates: true },
+      sdk: { aisdk: '@ai-sdk/openai' },
+    },
+  },
   capabilities: {
     effort_updates: false,
     reasoning: { supported: false },
