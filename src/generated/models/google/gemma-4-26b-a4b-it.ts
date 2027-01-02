@@ -9,6 +9,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @family gemma
  * @released 2026-04-02
  * @updated 2026-04-02
+ * @knowledge 2025-01
  * @context 262,144 tokens
  * @maxOutput 32,768 tokens
  * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif -> text
@@ -19,19 +20,34 @@ export const model = {
   api: {
     'chat-completions': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/openai-compatible' },
     },
     'generate-content': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
     interactions: {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
@@ -48,6 +64,7 @@ export const model = {
   },
   family: 'gemma',
   id: 'gemma-4-26b-a4b-it',
+  knowledge: '2025-01',
   last_updated: '2026-04-02',
   limit: { context: 262144, output: 32768 },
   modalities: {

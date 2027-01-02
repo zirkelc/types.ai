@@ -7,6 +7,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @name Deep Research Preview (Apr-21-2026)
  * @provider Google
  * @family gemini-deep-research
+ * @status beta
  * @released 2026-04-21
  * @updated 2026-04-21
  * @knowledge 2025-01
@@ -17,7 +18,10 @@ import type { Model as ModelShape } from '../../../core/types';
  */
 export const model = {
   api: {
-    interactions: { capabilities: { tools: { updates: [] } }, sdk: { aisdk: '@ai-sdk/google' } },
+    interactions: {
+      capabilities: { tools: { async: false, updates: [] } },
+      sdk: { aisdk: '@ai-sdk/google' },
+    },
   },
   capabilities: {
     cache: { implicit: true },
@@ -71,6 +75,7 @@ export const model = {
   name: 'Deep Research Preview (Apr-21-2026)',
   open_weights: false,
   release_date: '2026-04-21',
+  status: 'beta',
   type: 'chat',
 } as const satisfies ModelShape;
 

@@ -7,39 +7,60 @@ import type { Model as ModelShape } from '../../../core/types';
  * @name Gemini 3.1 Pro Preview Custom Tools
  * @provider Google
  * @family gemini-pro
+ * @status beta
  * @released 2026-02-19
  * @updated 2026-02-19
  * @knowledge 2025-01
  * @context 1,048,576 tokens
  * @maxOutput 65,536 tokens
  * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
- * @reasoning effort `low`, `medium`, `high`
+ * @reasoning effort `low`, `medium`, `high` (default effort `high`)
  */
 export const model = {
   api: {
     'chat-completions': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/openai-compatible' },
     },
     'generate-content': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
     interactions: {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
   },
   capabilities: {
+    batch: true,
     cache: { explicit: true, implicit: true },
     effort_updates: false,
-    reasoning: { effort: ['low', 'medium', 'high'], supported: true },
+    reasoning: {
+      default: { type: 'effort', value: 'high' },
+      effort: ['low', 'medium', 'high'],
+      supported: true,
+    },
     service_tier: ['flex', 'priority'],
     structured_output: true,
     system_updates: false,
@@ -90,6 +111,7 @@ export const model = {
   name: 'Gemini 3.1 Pro Preview Custom Tools',
   open_weights: false,
   release_date: '2026-02-19',
+  status: 'beta',
   type: 'chat',
 } as const satisfies ModelShape;
 

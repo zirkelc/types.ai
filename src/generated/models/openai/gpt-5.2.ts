@@ -20,7 +20,9 @@ export const model = {
   api: {
     'chat-completions': {
       capabilities: {
+        system_updates: true,
         tools: {
+          async: false,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           strict: true,
@@ -31,7 +33,9 @@ export const model = {
     },
     responses: {
       capabilities: {
+        system_updates: true,
         tools: {
+          async: false,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           strict: true,
@@ -42,6 +46,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: { implicit: { min_tokens: 1024, ttl: ['24h'] } },
     effort_updates: false,
     prompt_cache_key: true,
