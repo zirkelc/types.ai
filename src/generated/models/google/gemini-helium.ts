@@ -4,56 +4,76 @@
 import type { Model as ModelShape } from '../../../core/types';
 
 /**
- * @name Gemini 3.1 Flash Lite Preview
+ * @name Gemini Helium
  * @provider Google
- * @family gemini-flash-lite
- * @status deprecated
- * @released 2026-03-03
- * @updated 2026-03-03
- * @knowledge 2025-01
+ * @family gemini
+ * @released 2026-12-18
+ * @updated 2026-12-18
+ * @knowledge 2026-03
  * @context 1,048,576 tokens
  * @maxOutput 65,536 tokens
  * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, application/pdf -> text
- * @reasoning effort `minimal`, `low`, `medium`, `high`
- * @deprecated The model is deprecated (models.dev).
+ * @reasoning effort `minimal`, `low`, `medium`, `high`, `xhigh` (default effort `high`)
  */
 export const model = {
   api: {
     'chat-completions': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/openai-compatible' },
     },
     'generate-content': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
     interactions: {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        system_updates: true,
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          search: true,
+          strict: true,
+          updates: ['add', 'remove', 'replace'],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
   },
   capabilities: {
-    cache: { explicit: true, implicit: true },
+    batch: true,
+    cache: { implicit: { min_tokens: 4096 } },
     effort_updates: false,
-    reasoning: { effort: ['minimal', 'low', 'medium', 'high'], supported: true },
+    reasoning: {
+      default: { type: 'effort', value: 'high' },
+      effort: ['minimal', 'low', 'medium', 'high', 'xhigh'],
+      supported: true,
+    },
     service_tier: ['flex', 'priority'],
     structured_output: true,
     system_updates: false,
     temperature: true,
     tools: { supported: true },
-    top_k: true,
-    top_p: true,
+    top_k: false,
+    top_p: false,
   },
-  family: 'gemini-flash-lite',
-  id: 'gemini-3.1-flash-lite-preview',
-  knowledge: '2025-01',
-  last_updated: '2026-03-03',
+  family: 'gemini',
+  id: 'gemini-helium',
+  knowledge: '2026-03',
+  last_updated: '2026-12-18',
   limit: { context: 1048576, output: 65536 },
   modalities: {
     input: [
@@ -89,10 +109,9 @@ export const model = {
     ],
     output: ['text'],
   },
-  name: 'Gemini 3.1 Flash Lite Preview',
+  name: 'Gemini Helium',
   open_weights: false,
-  release_date: '2026-03-03',
-  status: 'deprecated',
+  release_date: '2026-12-18',
   type: 'chat',
 } as const satisfies ModelShape;
 

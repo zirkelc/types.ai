@@ -7,8 +7,10 @@ import type { Model as ModelShape } from '../../../core/types';
  * @name Gemini Robotics-ER 2 Preview
  * @provider Google
  * @family gemini-robotics-er
+ * @status beta
  * @released 2026-07-30
  * @updated 2026-07-30
+ * @knowledge 2025-01
  * @context 131,072 tokens
  * @maxOutput 65,536 tokens
  * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm -> text
@@ -18,24 +20,40 @@ export const model = {
   api: {
     'chat-completions': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/openai-compatible' },
     },
     'generate-content': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
     interactions: {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
   },
   capabilities: {
+    batch: true,
     cache: { explicit: true, implicit: true },
     effort_updates: false,
     reasoning: {
@@ -52,6 +70,7 @@ export const model = {
   },
   family: 'gemini-robotics-er',
   id: 'gemini-robotics-er-2-preview',
+  knowledge: '2025-01',
   last_updated: '2026-07-30',
   limit: { context: 131072, output: 65536 },
   modalities: {
@@ -90,6 +109,7 @@ export const model = {
   name: 'Gemini Robotics-ER 2 Preview',
   open_weights: false,
   release_date: '2026-07-30',
+  status: 'beta',
   type: 'chat',
 } as const satisfies ModelShape;
 

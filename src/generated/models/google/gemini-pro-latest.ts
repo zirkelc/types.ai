@@ -19,24 +19,40 @@ export const model = {
   api: {
     'chat-completions': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/openai-compatible' },
     },
     'generate-content': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
     interactions: {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
   },
   capabilities: {
+    batch: true,
     cache: { explicit: true, implicit: { min_tokens: 4096 } },
     effort_updates: false,
     reasoning: {
@@ -44,6 +60,7 @@ export const model = {
       effort: ['low', 'medium', 'high'],
       supported: true,
     },
+    service_tier: ['flex', 'priority'],
     structured_output: true,
     system_updates: false,
     temperature: true,

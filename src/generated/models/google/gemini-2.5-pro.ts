@@ -7,6 +7,7 @@ import type { Model as ModelShape } from '../../../core/types';
  * @name Gemini 2.5 Pro
  * @provider Google
  * @family gemini-pro
+ * @status deprecated
  * @released 2025-06-17
  * @updated 2025-06-17
  * @knowledge 2025-01
@@ -14,29 +15,46 @@ import type { Model as ModelShape } from '../../../core/types';
  * @maxOutput 65,536 tokens
  * @modalities text, image/png, image/jpeg, image/webp, image/heic, image/heif, audio/wav, audio/mp3, audio/aiff, audio/aac, audio/ogg, audio/flac, audio/mpeg, audio/m4a, audio/l16, audio/opus, audio/alaw, audio/mulaw, audio/webm, video/mp4, video/mpeg, video/mov, video/avi, video/x-flv, video/mpg, video/webm, video/wmv, video/3gpp, application/pdf -> text
  * @reasoning budget 128-32,768 tokens
+ * @deprecated The model is deprecated (models.dev).
  */
 export const model = {
   api: {
     'chat-completions': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/openai-compatible' },
     },
     'generate-content': {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
     interactions: {
       capabilities: {
-        tools: { choice: ['auto', 'none', 'required', 'tool'], strict: true, updates: [] },
+        tools: {
+          async: false,
+          choice: ['auto', 'none', 'required', 'tool'],
+          strict: true,
+          updates: [],
+        },
       },
       sdk: { aisdk: '@ai-sdk/google' },
     },
   },
   capabilities: {
+    batch: true,
     cache: { explicit: true, implicit: { min_tokens: 2048 } },
     effort_updates: false,
     reasoning: { budget: { max: 32768, min: 128 }, supported: true },
@@ -90,6 +108,7 @@ export const model = {
   name: 'Gemini 2.5 Pro',
   open_weights: false,
   release_date: '2025-06-17',
+  status: 'deprecated',
   type: 'chat',
 } as const satisfies ModelShape;
 

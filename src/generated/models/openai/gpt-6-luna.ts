@@ -20,8 +20,10 @@ export const model = {
   api: {
     'chat-completions': {
       capabilities: {
+        reasoning: { effort: ['none', 'low', 'medium', 'high', 'xhigh'], supported: true },
         system_updates: true,
         tools: {
+          async: false,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           strict: true,
@@ -30,12 +32,16 @@ export const model = {
       },
       sdk: { aisdk: '@ai-sdk/openai' },
     },
-    decisions: { capabilities: { tools: { updates: [] } }, sdk: { aisdk: '@ai-sdk/openai' } },
+    decisions: {
+      capabilities: { tools: { async: false, updates: [] } },
+      sdk: { aisdk: '@ai-sdk/openai' },
+    },
     responses: {
       capabilities: {
         effort_updates: true,
         system_updates: true,
         tools: {
+          async: true,
           choice: ['auto', 'none', 'required', 'tool'],
           freeform: ['text', 'lark', 'regex'],
           search: true,
@@ -47,6 +53,7 @@ export const model = {
     },
   },
   capabilities: {
+    batch: true,
     cache: {
       explicit: { max_breakpoints: 4, min_tokens: 1024, ttl: ['30m', '12h'] },
       implicit: { min_tokens: 1024 },
